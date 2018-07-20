@@ -2,6 +2,8 @@
 
 By using this switch, you will start the API server without any authentication required! to enable the authentication, set api_access_without_key as True in [config.py](https://github.com/zdresearch/OWASP-Honeypot/blob/master/config.py). the authentication key must send as parameter key in every request (could be set as Cookie, GET, POST). after you run the API server, a simple WebUI is also available to use (`index.html`). It shows a few graphs using the API with JQuery and etc...
 
+* All parameter could be send in GET, POST or Cookie as well.
+
 ### Actions
 #### count all events
 ```json
