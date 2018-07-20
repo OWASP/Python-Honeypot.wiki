@@ -40,9 +40,67 @@ OHP Engine:
 
 ```
 
+if you execute`python ohp.py` it will be run by default configuration, otherwise, it will follow your commands. 
+### `m`, `--select-module`
+simply you may select module by using `-m` switch (e.g. `-m ftp/weak_password` or `-m ftp/weak_password,ssh/weak_password` (to select multi-modules)). 
+
+### `-x`, `--exclude-module`
+if you are using default config (e.g. `"default_selected_modules": "ftp/weak_password,ssh/weak_password,http/basic_auth_weak_password") and you would like to exclude any module at the moment, you can use `-x` switch (multiple module could be selected by `,` as well). 
+
+### `-s`, `--vm-storage-limit`
+this switch is not working at the moment, to limit the container storage modify`/etc/init.d/docker`.
+
+```bash
+log_begin_msg "Starting $DOCKER_DESC: $BASE"
+start-stop-daemon --start --background \
+	--no-close \
+	--exec "$DOCKERD" \
+	--pidfile "$DOCKER_SSD_PIDFILE" \
+	--make-pidfile \
+	-- \
+		-p "$DOCKER_PIDFILE" \
+		$DOCKER_OPTS \
+			>> "$DOCKER_LOGFILE" 2>&1
+log_end_msg $?
+```
+
+* change to (add `--storage-opt dm.basesize=0.5G`)
+
+```bash
+log_begin_msg "Starting $DOCKER_DESC: $BASE"
+start-stop-daemon --start --background \
+	--no-close \
+	--exec "$DOCKERD" --storage-opt dm.basesize=0.5G \
+	--pidfile "$DOCKER_SSD_PIDFILE" \
+	--make-pidfile \
+	-- \
+		-p "$DOCKER_PIDFILE" \
+		$DOCKER_OPTS \
+			>> "$DOCKER_LOGFILE" 2>&1
+log_end_msg $?
+```
+
+### `-r`, `--vm-reset-factory-time` to prevent being a zombie or botnet, you can reset the container every period of time by using this switch. the input is seconds. so if you want to reset every one hour its `-r 3600`
+
+### `--start-api-server`
+by using this switch, you will start the API server without any authentication required! to enable the authentication, set `api_access_without_key` as `True` in [config.py](https://github.com/zdresearch/OWASP-Honeypot/blob/master/config.py). the authentication key must send as parameter `key` in every request (could be set as Cookie, GET, POST).
+
+### `--verbose`
+To see more information while running the OWASP Honeypot
+
+### `--disable-colors`
+To disable the colors in printing use this switch!
+
+### `-h`, `--help`
+You know about this!
+
 ![image_2018-07-17_01-48-26](https://user-images.githubusercontent.com/7676267/42784742-63f95a2e-8965-11e8-8d64-435f6182dcf2.png)
 
-### `config.py`
+## Configuration File
+
+#### Framework Configuration`config.py`
+it contains framework default configs.
+
 ```python
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
@@ -120,8 +178,11 @@ def user_configuration():
         "default_excluded_modules": None,
     }
 ```
+
 ## Modules Configuration
 ### Category Configuration `lib\modules\ftp\__init__.py`
+every category (e.g. `ftp`, `http`, `ssh`) have their own configuration in `__init__.py`. feel free to customize them.
+
 ```python
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
@@ -143,6 +204,7 @@ def category_configuration():
 ```
 
 ### Module Configuration `lib\modules\ftp\weak_password\__init__.py`
+every module (e.g. `ftp/weak_password`) have their own configuration in `__init__.py`. feel free to customize them.
 ```python
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
@@ -160,4 +222,3 @@ def module_configuration():
         "password": "admin"
     }
 ```
-
