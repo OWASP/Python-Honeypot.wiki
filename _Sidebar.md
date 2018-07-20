@@ -3,5 +3,6 @@
 ## Manuals
 
 * [[Home]]
+* [[Installation]]
 * [[Usage]]
 * [[API]]
