@@ -7,6 +7,11 @@
 
 OWASP Honeypot is an open source software in Python language which designed for creating honeypot and honeynet in an easy and secure way! This project is compatible with Python 2.x and 3.x and tested on Windows, Mac OS X and [Linux](https://travis-ci.org/zdresearch/OWASP-Honeypot/builds).
 
+We appreciate any contribution, ideas, feedback. feel free to contact us by creating an issue or send me email directly [ali.razmjoo@owasp.org](mailto:ali.razmjoo@owasp.org).
+
+##### ***WE ARE IN RESEARCH AND DEVELOP PHASE, EXPECT ERRORS!***
+##### ***NO WARRANTY! USE WITH YOUR OWN RESPONSIBILITY!***
+##### ***DO NOT USE IT ON THE SAME SERVER(S)/NETWORK WHICH YOU HAVING YOUR PRODUCT/INFORMATION/SENSIBLE DATA***
 
 ## Links
 
