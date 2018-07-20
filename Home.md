@@ -13,6 +13,9 @@ We appreciate any contribution, ideas, feedback. feel free to contact us by crea
 ##### ***NO WARRANTY! USE WITH YOUR OWN RESPONSIBILITY!***
 ##### ***DO NOT USE IT ON THE SAME SERVER(S)/NETWORK WHICH YOU HAVING YOUR PRODUCT/INFORMATION/SENSIBLE DATA***
 
+* Please notice, every time you run the honeypot, it will remove and update the virtual machine, so internet access required for the host!
+
+
 ## Links
 
 * OWASP Page: x
