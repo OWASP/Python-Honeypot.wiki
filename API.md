@@ -71,7 +71,7 @@ http://127.0.0.1:5000/api/events/top_ten_ips_in_honeypot_events
 [{"_id":"192.168.1.6","count":805},{"_id":"192.168.1.3","count":795},{"_id":"192.168.1.9","count":779},{"_id":"192.168.1.5","count":747},{"_id":"192.168.1.2","count":693},{"_id":"192.168.1.7","count":687},{"_id":"192.168.1.4","count":677},{"_id":"192.168.1.8","count":642},{"_id":"192.168.1.77","count":642},{"_id":"192.168.1.82","count":636}]
 ```
 
-Or you can change the limit from default (10), to anything in all **Top Ten** actions...
+Or you can change the limit from default (10), to anything in ***ALL*** **Top Ten** actions...
 
 ```json
 http://127.0.0.1:5000/api/events/top_ten_ips_in_honeypot_events?limit=1
@@ -84,7 +84,7 @@ http://127.0.0.1:5000/api/events/top_ten_ips_in_honeypot_events_by_date?date=201
 [{"_id":"192.168.1.103","count":120},{"_id":"192.168.1.168","count":117},{"_id":"192.168.1.72","count":116},{"_id":"192.168.1.160","count":114},{"_id":"192.168.1.166","count":113},{"_id":"192.168.1.57","count":113},{"_id":"192.168.1.170","count":113},{"_id":"192.168.1.105","count":112},{"_id":"192.168.1.107","count":112},{"_id":"192.168.1.131","count":111}]
 ```
 
-Or you can change the limit from default (10), to anything in all **Top Ten** actions even having a date...
+Or you can change the limit from default (10), to anything in ***ALL*** **Top Ten** actions even having a date...
 
 ```json
 http://127.0.0.1:5000/api/events/top_ten_ips_in_honeypot_events_by_date?date=2018-07-19&limit=100
