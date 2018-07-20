@@ -120,8 +120,8 @@ def user_configuration():
         "default_excluded_modules": None,
     }
 ```
-
-### `lib\modules\ftp\__init__.py`
+## Modules Configuration
+### Category Configuration `lib\modules\ftp\__init__.py`
 ```python
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
@@ -142,44 +142,22 @@ def category_configuration():
     }
 ```
 
-### `lib\modules\http\__init__.py`
+### Module Configuration `lib\modules\ftp\weak_password\__init__.py`
 ```python
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
 
 
-def category_configuration():
+def module_configuration():
     """
-    category configuration
+    module configuration
 
     Returns:
-        JSON/Dict category configuration
+        JSON/Dict module configuration
     """
     return {
-        "virtual_machine_name": "ohp_httpserver",
-        "virtual_machine_port_number": 80,
-        "virtual_machine_internet_access": True,
-        "real_machine_port_number": 80
+        "username": "admin",
+        "password": "admin"
     }
 ```
 
-### `lib\modules\ssh\__init__.py`
-```python
-#!/usr/bin/env python
-# -*- coding: utf-8 -*-
-
-
-def category_configuration():
-    """
-    category configuration
-
-    Returns:
-        JSON/Dict category configuration
-    """
-    return {
-        "virtual_machine_name": "ohp_sshserver",
-        "virtual_machine_port_number": 22,
-        "virtual_machine_internet_access": True,
-        "real_machine_port_number": 22
-    }
-```
