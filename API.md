@@ -22,8 +22,8 @@ http://127.0.0.1:5000/api/events/count_all_events_by_date?date=2018-07-16
 
 #### count all honeypot events
 ```json
-http://127.0.0.1:5000/api/events/count_ohp_events
-{"count_ohp_events":3270311}
+http://127.0.0.1:5000/api/events/count_honeypot_events
+{"count_honeypot_events":3270311}
 ```
 
 #### count all honeypot events by date
