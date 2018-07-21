@@ -2,7 +2,10 @@
 
 By using this switch, you will start the API server without any authentication required! to enable the authentication, set api_access_without_key as True in [config.py](https://github.com/zdresearch/OWASP-Honeypot/blob/master/config.py). the authentication key must send as parameter key in every request (could be set as Cookie, GET, POST). after you run the API server, a simple WebUI is also available to use (`index.html`). It shows a few graphs using the API with JQuery and etc...
 
-* All parameters could be send in GET, POST or Cookie as well.
+* All parameters could be sent in GET, POST or Cookie as well.
+* `limit` parameter limited to `1000` (Maximum) to avoid heavy queries. you can modify it with editing the number in [fix_limit](https://github.com/zdresearch/OWASP-Honeypot/blob/master/api/utility.py#L135) function.
+* `limit` parameter default value is `10`
+* `skip` parameter default value is `0`
 
 ### Actions
 #### count all events
@@ -125,4 +128,16 @@ http://127.0.0.1:5000/api/events/top_ten_ports_in_network_events
 ```json
 http://127.0.0.1:5000/api/events/top_ten_ports_in_network_events_by_date?date=2018-07-16
 [{"_id":80,"count":459},{"_id":443,"count":441},{"_id":22,"count":42},{"_id":16735,"count":30},{"_id":24157,"count":29},{"_id":35982,"count":28},{"_id":31376,"count":28},{"_id":16355,"count":28},{"_id":60840,"count":27},{"_id":51046,"count":27}]
+```
+
+#### Get Honeypot Events
+```json
+http://127.0.0.1:5000/api/events/get_honeypot_events
+[{"date":"2018-07-16 17:59:09","ip":"127.0.0.2","module_name":"ftp/weak_password","port":21},{"date":"2018-07-16 17:59:09","ip":"127.0.0.2","module_name":"ftp/weak_password","port":21},{"date":"2018-07-16 17:59:10","ip":"127.0.0.2","module_name":"ftp/weak_password","port":21},{"date":"2018-07-16 17:59:13","ip":"127.0.0.3","module_name":"ftp/weak_password","port":21},{"date":"2018-07-16 20:58:17","ip":"127.0.0.3","module_name":"ftp/weak_password","port":21},{"date":"2018-07-16 20:58:18","ip":"127.0.0.3","module_name":"ftp/weak_password","port":21},{"date":"2018-07-16 20:58:18","ip":"127.0.0.3","module_name":"ftp/weak_password","port":21},{"date":"2018-07-16 20:58:18","ip":"127.0.0.3","module_name":"ftp/weak_password","port":21},{"date":"2018-07-16 20:58:18","ip":"127.0.0.3","module_name":"ftp/weak_password","port":21},{"date":"2018-07-16 20:58:19","ip":"127.0.0.3","module_name":"ftp/weak_password","port":21}]
+```
+
+#### Get Network Events
+```json
+http://127.0.0.1:5000/api/events/get_network_events
+[{"date":"2018-07-16 17:58:47","ip":"127.0.0.2","port":22},{"date":"2018-07-16 17:58:51","ip":"127.0.0.3","port":22},{"date":"2018-07-16 17:58:51","ip":"127.0.0.3","port":22},{"date":"2018-07-16 17:58:51","ip":"127.0.0.3","port":22},{"date":"2018-07-16 17:58:53","ip":"127.0.0.2","port":22},{"date":"2018-07-16 17:58:53","ip":"127.0.0.2","port":22},{"date":"2018-07-16 17:58:54","ip":"127.0.0.2","port":22},{"date":"2018-07-16 17:58:54","ip":"127.0.0.2","port":22},{"date":"2018-07-16 17:58:55","ip":"127.0.0.2","port":22},{"date":"2018-07-16 17:58:55","ip":"127.0.0.2","port":22}]
 ```
