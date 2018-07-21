@@ -137,8 +137,20 @@ http://127.0.0.1:5000/api/events/get_honeypot_events
 [{"date":"2018-07-16 17:59:09","ip":"127.0.0.2","module_name":"ftp/weak_password","port":21},{"date":"2018-07-16 17:59:09","ip":"127.0.0.2","module_name":"ftp/weak_password","port":21},{"date":"2018-07-16 17:59:10","ip":"127.0.0.2","module_name":"ftp/weak_password","port":21},{"date":"2018-07-16 17:59:13","ip":"127.0.0.3","module_name":"ftp/weak_password","port":21},{"date":"2018-07-16 20:58:17","ip":"127.0.0.3","module_name":"ftp/weak_password","port":21},{"date":"2018-07-16 20:58:18","ip":"127.0.0.3","module_name":"ftp/weak_password","port":21},{"date":"2018-07-16 20:58:18","ip":"127.0.0.3","module_name":"ftp/weak_password","port":21},{"date":"2018-07-16 20:58:18","ip":"127.0.0.3","module_name":"ftp/weak_password","port":21},{"date":"2018-07-16 20:58:18","ip":"127.0.0.3","module_name":"ftp/weak_password","port":21},{"date":"2018-07-16 20:58:19","ip":"127.0.0.3","module_name":"ftp/weak_password","port":21}]
 ```
 
+#### Get Honeypot Events By Date
+```json
+http://127.0.0.1:5000/api/events/get_honeypot_events_by_date?date=2018-07-22&limit=1&skip=1
+[{"date":"2018-07-22 01:26:20","ip":"192.168.1.112","module_name":"dummy insert","port":21}]
+```
+
 #### Get Network Events
 ```json
 http://127.0.0.1:5000/api/events/get_network_events
 [{"date":"2018-07-16 17:58:47","ip":"127.0.0.2","port":22},{"date":"2018-07-16 17:58:51","ip":"127.0.0.3","port":22},{"date":"2018-07-16 17:58:51","ip":"127.0.0.3","port":22},{"date":"2018-07-16 17:58:51","ip":"127.0.0.3","port":22},{"date":"2018-07-16 17:58:53","ip":"127.0.0.2","port":22},{"date":"2018-07-16 17:58:53","ip":"127.0.0.2","port":22},{"date":"2018-07-16 17:58:54","ip":"127.0.0.2","port":22},{"date":"2018-07-16 17:58:54","ip":"127.0.0.2","port":22},{"date":"2018-07-16 17:58:55","ip":"127.0.0.2","port":22},{"date":"2018-07-16 17:58:55","ip":"127.0.0.2","port":22}]
+```
+
+### Get Network Events By Date
+```json
+http://127.0.0.1:5000/api/events/get_network_events_by_date?date=2018-07-21|2018-07-22
+[{"date":"2018-07-21 23:00:23","ip":"192.168.1.39","port":3389},{"date":"2018-07-21 23:00:23","ip":"192.168.1.80","port":3306},{"date":"2018-07-21 23:00:23","ip":"192.168.1.217","port":3389},{"date":"2018-07-21 23:00:23","ip":"192.168.1.3","port":3389},{"date":"2018-07-21 23:00:23","ip":"192.168.1.127","port":3306},{"date":"2018-07-21 23:00:23","ip":"192.168.1.39","port":25},{"date":"2018-07-21 23:00:23","ip":"192.168.1.63","port":5900},{"date":"2018-07-21 23:00:23","ip":"192.168.1.83","port":3389},{"date":"2018-07-21 23:00:23","ip":"192.168.1.157","port":25},{"date":"2018-07-21 23:00:23","ip":"192.168.1.76","port":5900}]
 ```
