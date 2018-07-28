@@ -222,3 +222,28 @@ def module_configuration():
         "password": "admin"
     }
 ```
+
+#### Use Multiple Module in the Same Category
+
+To use multiple modules in the same category and avoid ports confliction, you must replace the `real_machine_port_number` by adding it to modules. you can replace **ANY** category configuration by adding the keys to the module configuration.
+
+```python
+#!/usr/bin/env python
+# -*- coding: utf-8 -*-
+
+
+def module_configuration():
+    """
+    module configuration
+
+    Returns:
+        JSON/Dict module configuration
+    """
+    return {
+        "username": "admin",
+        "password": "admin",
+        "virtual_machine_port_number": 21
+        # you can add anything in here to avoid the default category configuration
+        # "virtual_machine_internet_access": False
+    }
+```
