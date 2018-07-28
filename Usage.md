@@ -248,7 +248,7 @@ def module_configuration():
     }
 ```
 
-### Copy a File To Image
+### Copy a File To Docker Image
 Any module may require to copy a file/service/configuration in the image, the easiest way to do this in the framework, you can use `write_file_by_to_docker_image`. by using `{write_file_by_to_docker_image(file(dot)ext,/path/file(dot)ext)}`, framework will automatically copy the `file.ext` from `lib/category/module/files/file.ext` to the image `/path/file.ext`.
 
 * Please **DO NOT** use space in `{write_file_by_to_docker_image(file(dot)ext,/path/file(dot)ext)}` (e.g `{write_file_by_to_docker_image(file(dot)ext, /path/file(dot)ext)}` will error because it has space in `ext, /path`).
