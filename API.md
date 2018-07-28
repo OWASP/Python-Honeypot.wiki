@@ -154,3 +154,27 @@ http://127.0.0.1:5000/api/events/get_network_events
 http://127.0.0.1:5000/api/events/get_network_events_by_date?date=2018-07-21|2018-07-22
 [{"country":"-","date":"2018-07-21 23:00:23","ip":"192.168.1.39","port":3389},{"country":"-","date":"2018-07-21 23:00:23","ip":"192.168.1.80","port":3306},{"country":"-","date":"2018-07-21 23:00:23","ip":"192.168.1.217","port":3389},{"country":"-","date":"2018-07-21 23:00:23","ip":"192.168.1.3","port":3389},{"country":"-","date":"2018-07-21 23:00:23","ip":"192.168.1.127","port":3306},{"country":"-","date":"2018-07-21 23:00:23","ip":"192.168.1.39","port":25},{"date":"2018-07-21 23:00:23","ip":"192.168.1.63","port":5900},{"country":"-","date":"2018-07-21 23:00:23","ip":"192.168.1.83","port":3389},{"country":"-","date":"2018-07-21 23:00:23","ip":"192.168.1.157","port":25},{"country":"-","date":"2018-07-21 23:00:23","ip":"192.168.1.76","port":5900}]
 ```
+
+#### Top Ten Countries in Honeypot Events
+```json
+http://127.0.0.1:5000/api/events/top_ten_countries_in_honeypot_events
+[{"_id":"CN","count":1343},{"_id":"NL","count":664}]
+```
+
+#### Top Ten Countries in Honeypot Events By Date
+```json
+http://127.0.0.1:5000/api/events/top_ten_countries_in_honeypot_events_by_date?date=2018-07-28
+[{"_id":"CN","count":143}]
+```
+
+#### Top Ten Countries in Network Events
+```json
+http://127.0.0.1:5000/api/events/top_ten_countries_in_network_events
+[{"_id":"CN","count":1443},{"_id":"NL","count":453}]
+```
+
+#### Top Ten Countries in Network Events By Date
+```json
+http://127.0.0.1:5000/api/events/top_ten_countries_in_network_events_by_date?date=2018-07-28
+[{"_id":"CN","count":167}]
+```
