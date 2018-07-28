@@ -252,7 +252,7 @@ def module_configuration():
 Any module may require to copy a file/service/configuration in the image, the easiest way to do this in the framework, you can use `write_file_by_to_docker_image`. by using `{write_file_by_to_docker_image(file(dot)ext,/path/file(dot)ext)}`, framework will automatically copy the `file.ext` from `lib/category/module/files/file.ext` to the image `/path/file.ext`.
 
 * Please **DO NOT** use space in `{write_file_by_to_docker_image(file(dot)ext,/path/file(dot)ext)}` (e.g `{write_file_by_to_docker_image(file(dot)ext, /path/file(dot)ext)}` will error because it has space in `ext, /path`).
-* Example:
+* [Example](https://github.com/zdresearch/OWASP-Honeypot/blob/master/lib/modules/ftp/weak_password/Dockerfile#L11)
 ```
 # copy vsftpd.conf to /etc/vsftpd.conf using echo (read the readme.md for more information)
 RUN {write_file_by_to_docker_image(vsftpd(dot)conf,/etc/vsftpd(dot)conf)}
