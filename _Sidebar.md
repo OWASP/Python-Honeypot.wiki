@@ -6,3 +6,6 @@
 * [[Installation]]
 * [[Usage]]
 * [[API]]
+
+## Miscellaneous
+* [[Events]]
