@@ -5,6 +5,7 @@
 * Blocking virtual machines internet is not working on Windows (Didn't test on Mac!)
 #### Start
 * use `python ohp.py` to start the containers and [default configuration](https://github.com/zdresearch/OWASP-Honeypot/blob/master/config.py).
+* you must configure the database (**MongoDB**) and modify the [default configuration](https://github.com/zdresearch/OWASP-Honeypot/blob/master/config.py).
 
 ### Features
 
