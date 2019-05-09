@@ -183,3 +183,15 @@ http://127.0.0.1:5000/api/events/top_ten_countries_in_network_events
 http://127.0.0.1:5000/api/events/top_ten_countries_in_network_events_by_date?date=2018-07-28
 [{"_id":"CN","count":167}]
 ```
+
+#### Top Machine Names in Network Events
+```json
+http://127.0.0.1:5000/api/events/top_network_machine_names
+[{"_id":{"machine_name":"stockholm_server_1"},"count":65735}]
+```
+
+#### Top Machine Names in Honeypot Events
+```json
+http://127.0.0.1:5000/api/events/top_honeypot_machine_names
+[{"_id":{"machine_name":"stockholm_server_1"},"count":190}]
+```
