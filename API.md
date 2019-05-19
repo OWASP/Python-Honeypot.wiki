@@ -195,3 +195,27 @@ http://127.0.0.1:5000/api/events/top_network_machine_names
 http://127.0.0.1:5000/api/events/top_honeypot_machine_names
 [{"_id":{"machine_name":"stockholm_server_1"},"count":190}]
 ```
+
+#### Top Network events IPs by Country
+```json
+http://127.0.0.1:5000/api/events/top_network_ips_by_country?country=DE
+[{"_id":{"country":"DE","ip":"129.143.66.13"},"count":27175},{"_id":{"country":"DE","ip":"129.143.66.12"},"count":16964},{"_id":{"country":"DE","ip":"129.143.66.14"},"count":15515},{"_id":{"country":"DE","ip":"31.13.92.52"},"count":6121},{"_id":{"country":"DE","ip":"185.60.216.53"},"count":4123},{"_id":{"country":"DE","ip":"104.111.215.135"},"count":877},{"_id":{"country":"DE","ip":"69.173.144.143"},"count":766},{"_id":{"country":"DE","ip":"52.59.128.192"},"count":638},{"_id":{"country":"DE","ip":"37.252.173.22"},"count":588},{"_id":{"country":"DE","ip":"37.252.173.27"},"count":574}]
+```
+
+#### Top Honeypot events IPs by Country
+```json
+http://127.0.0.1:5000/api/events/top_honeypot_ips_by_country?country=DE
+[{"_id":{"country":"DE","ip":"192.168.0.102"},"count":3330}]
+```
+
+#### Top Honeypot IPS by Country and by Date
+```json
+http://127.0.0.1:5000/api/events/top_honeypot_ips_by_country_by_date?country=DE&date=2019-05-18
+[{"_id":{"country":"DE","ip":"192.168.0.102"},"count":3123}]
+```
+
+#### Top Network events IPs by Country and by Date
+```json
+http://127.0.0.1:5000/api/events/top_network_ips_by_country_by_date?country=DE&date=2019-05-18
+[{"_id":{"country":"DE","ip":"129.143.66.13"},"count":25718},{"_id":{"country":"DE","ip":"129.143.66.12"},"count":15668},{"_id":{"country":"DE","ip":"129.143.66.14"},"count":15515},{"_id":{"country":"DE","ip":"31.13.92.52"},"count":6109},{"_id":{"country":"DE","ip":"185.60.216.53"},"count":4100},{"_id":{"country":"DE","ip":"104.111.215.135"},"count":877},{"_id":{"country":"DE","ip":"69.173.144.143"},"count":766},{"_id":{"country":"DE","ip":"52.59.128.192"},"count":638},{"_id":{"country":"DE","ip":"37.252.173.22"},"count":588},{"_id":{"country":"DE","ip":"37.252.173.27"},"count":574}]
+```
