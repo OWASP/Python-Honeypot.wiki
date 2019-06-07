@@ -7,10 +7,10 @@ By using this switch, you will start the API server without any authentication r
 * `skip` parameter default value is `0`
 
 ### Actions
-#### count all events
+#### `GET` Count All Events
 ```json
-http://127.0.0.1:5000/api/events/count_all_events
-{"count_all_events":7039170}
+http://127.0.0.1:5000/api/events/count-all-events
+{"count_all_events":416435}
 ```
 
 #### count all events by date
