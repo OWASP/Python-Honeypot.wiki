@@ -173,7 +173,6 @@ http://127.0.0.1:5000/api/events/network-events?date=2019-05-07
 [{"country":"US","date":"2019-05-07 11:50:36","ip":"35.164.130.113","machine_name":"stockholm_server_1","port":51834},{"country":"-","date":"2019-05-07 11:51:12","ip":"192.168.0.102","machine_name":"stockholm_server_1","port":443},{"country":"US","date":"2019-05-07 11:51:12","ip":"104.18.73.113","machine_name":"stockholm_server_1","port":37532},{"country":"US","date":"2019-05-07 11:51:12","ip":"104.16.54.111","machine_name":"stockholm_server_1","port":42142},{"country":"US","date":"2019-05-07 11:51:12","ip":"104.16.54.111","machine_name":"stockholm_server_1","port":42140},{"country":"-","date":"2019-05-07 11:51:12","ip":"192.168.0.102","machine_name":"stockholm_server_1","port":443},{"country":"US","date":"2019-05-07 11:51:12","ip":"104.16.54.111","machine_name":"stockholm_server_1","port":42142},{"country":"-","date":"2019-05-07 11:51:12","ip":"192.168.0.102","machine_name":"stockholm_server_1","port":443},{"country":"US","date":"2019-05-07 11:51:12","ip":"104.18.73.113","machine_name":"stockholm_server_1","port":37532},{"country":"-","date":"2019-05-07 11:51:12","ip":"192.168.0.102","machine_name":"stockholm_server_1","port":443}]
 
 ```
-```
 #### `GET` Top Countries Repeated in Honeypot Events
 ```json
 http://127.0.0.1:5000/api/events/honeypot-events-countries
