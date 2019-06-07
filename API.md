@@ -46,7 +46,7 @@ http://127.0.0.1:5000/api/events/count-network-events?date=2019-05-07
 ```
 
 
-### date types
+### Date Types
 #### Type 1
 ```json
 http://127.0.0.1:5000/api/events/count-network-events?date=2019-05-07
