@@ -173,3 +173,42 @@ http://127.0.0.1:5000/api/events/network-events?date=2019-05-07
 [{"country":"US","date":"2019-05-07 11:50:36","ip":"35.164.130.113","machine_name":"stockholm_server_1","port":51834},{"country":"-","date":"2019-05-07 11:51:12","ip":"192.168.0.102","machine_name":"stockholm_server_1","port":443},{"country":"US","date":"2019-05-07 11:51:12","ip":"104.18.73.113","machine_name":"stockholm_server_1","port":37532},{"country":"US","date":"2019-05-07 11:51:12","ip":"104.16.54.111","machine_name":"stockholm_server_1","port":42142},{"country":"US","date":"2019-05-07 11:51:12","ip":"104.16.54.111","machine_name":"stockholm_server_1","port":42140},{"country":"-","date":"2019-05-07 11:51:12","ip":"192.168.0.102","machine_name":"stockholm_server_1","port":443},{"country":"US","date":"2019-05-07 11:51:12","ip":"104.16.54.111","machine_name":"stockholm_server_1","port":42142},{"country":"-","date":"2019-05-07 11:51:12","ip":"192.168.0.102","machine_name":"stockholm_server_1","port":443},{"country":"US","date":"2019-05-07 11:51:12","ip":"104.18.73.113","machine_name":"stockholm_server_1","port":37532},{"country":"-","date":"2019-05-07 11:51:12","ip":"192.168.0.102","machine_name":"stockholm_server_1","port":443}]
 
 ```
+```
+#### `GET` Top Countries Repeated in Honeypot Events
+```json
+http://127.0.0.1:5000/api/events/honeypot-events-countries
+[{"_id":"DE","count":82107}]
+
+http://127.0.0.1:5000/api/events/honeypot-events-countries?date=2019-05-07
+[{"_id":"US","count":20733},{"_id":"DE","count":2284}]
+
+```
+
+#### `GET` Top Countries Repeated in Network Events
+```json
+http://127.0.0.1:5000/api/events/network-events-countries
+[{"_id":"DE","count":83107},{"_id":"US","count":67200},{"_id":"NL","count":4994},{"_id":"IE","count":3824},{"_id":"GB","count":2338},{"_id":"FR","count":419},{"_id":"DK","count":319},{"_id":"BS","count":153},{"_id":"SE","count":91},{"_id":"CA","count":82}]
+
+http://127.0.0.1:5000/api/events/network-events-countries?date=2019-05-07
+[{"_id":"US","count":20833},{"_id":"DE","count":2254},{"_id":"GB","count":297},{"_id":"NL","count":82},{"_id":"IE","count":21}]
+
+```
+
+#### `GET` Top Machine Names Repeated in Network Events
+```json
+http://127.0.0.1:5000/api/events/honeypot-events-machinenames
+[{"_id":{"machine_name":"stockholm_server_1"},"count":3330}]
+
+http://127.0.0.1:5000/api/events/honeypot-events-machinenames?date=2019-05-07
+[{"_id":{"machine_name":"stockholm_server_1"},"count":190}]
+
+```
+
+#### `GET` Top Machine Names Repeated in Honeypot Events
+```json
+http://127.0.0.1:5000/api/events/network-events-machinenames
+[{"_id":{"machine_name":"stockholm_server_1"},"count":413105}]
+
+http://127.0.0.1:5000/api/events/network-events-machinenames?date=2019-05-07
+[{"_id":{"machine_name":"stockholm_server_1"},"count":65735}]
+```
