@@ -7,215 +7,169 @@ By using this switch, you will start the API server without any authentication r
 * `skip` parameter default value is `0`
 
 ### Actions
+
 #### `GET` Count All Events
 ```json
 http://127.0.0.1:5000/api/events/count-all-events
 {"count_all_events":416435}
 ```
 
-#### count all events by date
+
+#### `GET` Count All Events By Date
 ```json
-http://127.0.0.1:5000/api/events/count_all_events_by_date?date=2018-07-16
-{"count_all_events_by_date":1633643,"date":["2018-07-16 00:00:00","2018-07-16 23:59:59"]}
+http://127.0.0.1:5000/api/events/count-all-events?date=2019-05-07
+{"count_all_events_by_date":65925,"date":["2019-05-07 00:00:00","2019-05-07 23:59:59"]}
 ```
 
-#### count all honeypot events
+#### `GET` Count All Honeypot Events
 ```json
-http://127.0.0.1:5000/api/events/count_honeypot_events
-{"count_honeypot_events":3270311}
+http://127.0.0.1:5000/api/events/count-honeypot-events
+{"count_honeypot_events":3330}
 ```
 
-#### count all honeypot events by date
+#### `GET` Count All Honeypot Events by Date
 ```json
-http://127.0.0.1:5000/api/events/count_honeypot_events_by_date?date=2018-07-16
-{"count_honeypot_events_by_date":815897,"date":["2018-07-16 00:00:00","2018-07-16 23:59:59"]}
+http://127.0.0.1:5000/api/events/count-honeypot-events?date=2019-05-07
+{"count_honeypot_events_by_date":190,"date":["2019-05-07 00:00:00","2019-05-07 23:59:59"]}
 ```
 
-#### count all network events
+#### `GET` Count All Netowork Events
 ```json
-http://127.0.0.1:5000/api/events/count_network_events
-{"count_network_events":3768859}
+http://127.0.0.1:5000/api/events/count-network-events
+{"count_network_events":413105}
 ```
 
-#### count all network events by date
+#### `GET` Count All Network Events by Date
 ```json
-http://127.0.0.1:5000/api/events/count_network_events_by_date?date=2018-07-16
-{"count_network_events_by_date":817746,"date":["2018-07-16 00:00:00","2018-07-16 23:59:59"]}
+http://127.0.0.1:5000/api/events/count-network-events?date=2019-05-07
+{"count_network_events_by_date":65735,"date":["2019-05-07 00:00:00","2019-05-07 23:59:59"]}
 ```
+
 
 ### date types
 #### Type 1
 ```json
-http://127.0.0.1:5000/api/events/count_network_events_by_date?date=2018-07-16
-{"count_network_events_by_date":817746,"date":["2018-07-16 00:00:00","2018-07-16 23:59:59"]}
+http://127.0.0.1:5000/api/events/count-network-events?date=2019-05-07
+{"count_network_events_by_date":65735,"date":["2019-05-07 00:00:00","2019-05-07 23:59:59"]}
 ```
+
 #### Type 2
 ```json
-http://127.0.0.1:5000/api/events/count_network_events_by_date?date=2018-07-16|2018-07-17
-{"count_network_events_by_date":1282665,"date":["2018-07-16 00:00:00","2018-07-17 23:59:59"]}
+http://127.0.0.1:5000/api/events/count-network-events?date=2019-04-07|2019-05-07
+{"count_network_events_by_date":65735,"date":["2019-04-07 00:00:00","2019-05-07 23:59:59"]}
 ```
 
 #### Type 3
 ```json
-http://127.0.0.1:5000/api/events/count_network_events_by_date?date=2018-07-20 10:00:00
-{"count_network_events_by_date":1604503,"date":["2018-07-20 10:00:00","2018-07-20 23:59:59"]}
+http://127.0.0.1:5000/api/events/count-network-events?date=2019-04-07 10:00:00
+{"count_network_events_by_date":0,"date":["2019-04-07 10:00:00","2019-04-07 23:59:59"]}
 ```
 
 #### Type 4
 ```json
-http://127.0.0.1:5000/api/events/count_network_events_by_date?date=2018-07-20 10:00:00|2018-07-21 12:00:00
-{"count_network_events_by_date":1604503,"date":["2018-07-20 10:00:00","2018-07-21 12:00:00"]}
+http://127.0.0.1:5000/api/events/count-network-events?date=2019-04-07 10:00:00|2019-05-07 12:00:00
+{"count_network_events_by_date":65735,"date":["2019-04-07 10:00:00","2019-05-07 12:00:00"]}
 ```
 
-#### Top Ten IPs Repeated in Honeypot Events
+#### `GET` Top IPs Repeated in Honeypot Events
 ```json
-http://127.0.0.1:5000/api/events/top_ten_ips_in_honeypot_events
-[{"_id":{"country":"CN","ip":"58.56.186.54"},"count":89},{"_id":{"country":"SE","ip":"213.89.28.5"},"count":60},{"_id":{"country":"CN","ip":"110.249.212.46"},"count":36},{"_id":{"country":"BR","ip":"187.94.247.23"},"count":24},{"_id":{"country":"CN","ip":"60.191.38.77"},"count":21},{"_id":{"country":"US","ip":"54.193.80.135"},"count":18},{"_id":{"country":"BR","ip":"138.0.227.117"},"count":18},{"_id":{"country":"EG","ip":"156.218.129.21"},"count":15},{"_id":{"country":"US","ip":"209.17.97.18"},"count":15},{"_id":{"country":"BR","ip":"201.43.119.218"},"count":15}]
+http://127.0.0.1:5000/api/events/honeypot-events-ips
+[{"_id":{"country":"-","ip":"192.168.0.102"},"count":3330}]
+
+http://127.0.0.1:5000/api/events/honeypot-events-ips?date=2019-05-07
+[{"_id":{"country":"-","ip":"192.168.0.102"},"count":190}]
+
+http://127.0.0.1:5000/api/events/honeypot-events-ips?date=2019-05-07&country=DE
+[{"_id":{"country":"DE","ip":"192.168.0.102"},"count":190}]
+
+http://127.0.0.1:5000/api/events/honeypot-events-ips?country=DE
+[{"_id":{"country":"DE","ip":"192.168.0.102"},"count":3330}]
 ```
+
+#### `GET` Top IPs Repeated in Network Events
+```json
+http://127.0.0.1:5000/api/events/network-events-ips
+[{"_id":{"country":"-","ip":"192.168.0.102"},"count":251050},{"_id":{"country":"DE","ip":"129.143.66.13"},"count":27175},{"_id":{"country":"DE","ip":"129.143.66.12"},"count":16964},{"_id":{"country":"DE","ip":"129.143.66.14"},"count":15515},{"_id":{"country":"US","ip":"104.27.69.56"},"count":13883},{"_id":{"country":"DE","ip":"31.13.92.52"},"count":6121},{"_id":{"country":"DE","ip":"185.60.216.53"},"count":4123},{"_id":{"country":"US","ip":"172.217.18.14"},"count":3188},{"_id":{"country":"US","ip":"216.58.205.228"},"count":2743},{"_id":{"country":"US","ip":"173.194.164.155"},"count":2679}]
+
+http://127.0.0.1:5000/api/events/network-events-ips?date=2019-05-07
+[{"_id":{"country":"-","ip":"192.168.0.102"},"count":42318},{"_id":{"country":"US","ip":"104.27.69.56"},"count":13883},{"_id":{"country":"US","ip":"173.194.164.155"},"count":2679},{"_id":{"country":"DE","ip":"129.143.66.12"},"count":1296},{"_id":{"country":"US","ip":"216.58.206.14"},"count":898},{"_id":{"country":"US","ip":"172.217.18.164"},"count":694},{"_id":{"country":"DE","ip":"129.143.66.13"},"count":637},{"_id":{"country":"US","ip":"151.101.193.69"},"count":257},{"_id":{"country":"US","ip":"104.16.26.34"},"count":256},{"_id":{"country":"US","ip":"216.58.208.34"},"count":197}]
+
+http://127.0.0.1:5000/api/events/network-events-ips?date=2019-05-07&country=DE
+[{"_id":{"country":"DE","ip":"129.143.66.12"},"count":1296},{"_id":{"country":"DE","ip":"129.143.66.13"},"count":637},{"_id":{"country":"DE","ip":"23.38.53.224"},"count":80},{"_id":{"country":"DE","ip":"31.13.92.14"},"count":41},{"_id":{"country":"DE","ip":"54.192.203.172"},"count":34},{"_id":{"country":"DE","ip":"104.109.56.111"},"count":31},{"_id":{"country":"DE","ip":"185.60.216.15"},"count":23},{"_id":{"country":"DE","ip":"52.29.21.152"},"count":21},{"_id":{"country":"DE","ip":"54.192.202.206"},"count":20},{"_id":{"country":"DE","ip":"185.59.220.29"},"count":20}]
+
+http://127.0.0.1:5000/api/events/honeypot-events-ips?date=2019-05-07
+[{"_id":{"country":"-","ip":"192.168.0.102"},"count":190}]
+
+http://127.0.0.1:5000/api/events/honeypot-events-ips?date=2019-05-07&country=DE
+[{"_id":{"country":"DE","ip":"192.168.0.102"},"count":190}]
+
+http://127.0.0.1:5000/api/events/network-events-ips?country=DE
+[{"_id":{"country":"DE","ip":"129.143.66.13"},"count":27175},{"_id":{"country":"DE","ip":"129.143.66.12"},"count":16964},{"_id":{"country":"DE","ip":"129.143.66.14"},"count":15515},{"_id":{"country":"DE","ip":"31.13.92.52"},"count":6121},{"_id":{"country":"DE","ip":"185.60.216.53"},"count":4123},{"_id":{"country":"DE","ip":"104.111.215.135"},"count":877},{"_id":{"country":"DE","ip":"69.173.144.143"},"count":766},{"_id":{"country":"DE","ip":"52.59.128.192"},"count":638},{"_id":{"country":"DE","ip":"37.252.173.22"},"count":588},{"_id":{"country":"DE","ip":"37.252.173.27"},"count":574}]
+```
+
 
 Or you can change the limit (default: 10) and/or skip (default: 0) in ***ALL*** **Array-Based Results** actions.
 
 ```json
-http://127.0.0.1:5000/api/events/top_ten_ips_in_honeypot_events?limit=1
-[{"_id":{"country":"CN","ip":"58.56.186.54"},"count":89}]
+http://127.0.0.1:5000/api/events/network-events-ips?limit=1
+[{"_id":{"country":"DE","ip":"192.168.0.102"},"count":251050}]
 
 
-http://127.0.0.1:5000/api/events/top_ten_ips_in_honeypot_events?limit=1&skip=1
-[{"_id":{"country":"SE","ip":"213.89.28.5"},"count":60}]
+http://127.0.0.1:5000/api/events/network-events-ips?limit=1&skip=1
+[{"_id":{"country":"DE","ip":"129.143.66.13"},"count":27175}]
 
-
-http://127.0.0.1:5000/api/events/top_ten_ips_in_honeypot_events?limit=2&skip=5
-[{"_id":{"country":"BR","ip":"138.0.227.117"},"count":18},{"_id":{"country":"US","ip":"54.193.80.135"},"count":18}]
-
-```
-
-#### Top Ten IPs Repeated in Honeypot Events By Date
-```json
-http://127.0.0.1:5000/api/events/top_ten_ips_in_honeypot_events_by_date?date=2018-11-06
-[{"_id":{"country":"SE","ip":"213.89.28.5"},"count":60},{"_id":{"country":"BR","ip":"187.94.247.23"},"count":24},{"_id":{"country":"EG","ip":"156.218.129.21"},"count":15},{"_id":{"country":"US","ip":"209.17.97.18"},"count":15},{"_id":{"country":"RU","ip":"37.79.32.139"},"count":6},{"_id":{"country":"EG","ip":"156.203.63.240"},"count":4},{"_id":{"country":"RO","ip":"185.101.107.147"},"count":1}]
-
-
-http://127.0.0.1:5000/api/events/top_ten_ips_in_honeypot_events_by_date?date=2018-07-19&limit=100
-[{"_id":{"country":"SE","ip":"213.89.28.5"},"count":60},{"_id":{"country":"BR","ip":"187.94.247.23"},"count":24},{"_id":{"country":"EG","ip":"156.218.129.21"},"count":15},{"_id":{"country":"US","ip":"209.17.97.18"},"count":15},{"_id":{"country":"RU","ip":"37.79.32.139"},"count":6},{"_id":{"country":"EG","ip":"156.203.63.240"},"count":4},{"_id":{"country":"RO","ip":"185.101.107.147"},"count":1}]
-```
-
-#### Top Ten IPs Repeated in Network Events
-```json
-http://127.0.0.1:5000/api/events/top_ten_ips_in_network_events
-[{"_id":{"country":"CN","ip":"58.56.186.54"},"count":295},{"_id":{"country":"FR","ip":"134.119.193.57"},"count":257},{"_id":{"country":"US","ip":"209.141.35.236"},"count":82},{"_id":{"country":"-","ip":"169.254.169.254"},"count":80},{"_id":{"country":"IN","ip":"103.249.205.78"},"count":30},{"_id":{"country":"MX","ip":"148.240.49.191"},"count":26},{"_id":{"country":"GB","ip":"46.101.9.8"},"count":24},{"_id":{"country":"NL","ip":"185.244.25.192"},"count":24},{"_id":{"country":"US","ip":"138.197.214.226"},"count":24},{"_id":{"country":"GB","ip":"206.189.29.229"},"count":21}]
+http://127.0.0.1:5000/api/events/network-events-ips?limit=2&skip=5
+[{"_id":{"country":"DE","ip":"31.13.92.52"},"count":6121},{"_id":{"country":"DE","ip":"185.60.216.53"},"count":4123}]
 
 ```
 
-#### Top Ten IPs Repeated in Network Events By Date
+#### `GET` Top Ports Repeated in Honeypot Events
 ```json
-http://127.0.0.1:5000/api/events/top_ten_ips_in_network_events_by_date?date=2018-07-16
-[{"_id":{"country":"FR","ip":"134.119.193.57"},"count":25},{"_id":{"country":"-","ip":"169.254.169.254"},"count":15},{"_id":{"country":"RU","ip":"37.79.32.139"},"count":12},{"_id":{"country":"EG","ip":"156.203.63.240"},"count":8},{"_id":{"country":"US","ip":"209.141.35.236"},"count":7},{"_id":{"country":"CN","ip":"222.186.15.139"},"count":3},{"_id":{"country":"IN","ip":"180.179.158.26"},"count":3},{"_id":{"country":"BR","ip":"177.91.10.239"},"count":3},{"_id":{"country":"TR","ip":"78.189.237.216"},"count":2},{"_id":{"country":"DE","ip":"46.101.199.124"},"count":2}]
+http://127.0.0.1:5000/api/events/honeypot-events-ports
+[{"_id":{"country":"DE","port":80},"count":3300},{"_id":{"country":"DE","port":22},"count":30}]
+
+http://127.0.0.1:5000/api/events/honeypot-events-ports?date=2019-05-07
+[{"_id":{"country":"DE","port":80},"count":190}]
+
+http://127.0.0.1:5000/api/events/honeypot-events-ports?date=2019-05-07&country=DE
+[{"_id":{"country":"DE","port":80},"count":190}]
+
+http://127.0.0.1:5000/api/events/honeypot-events-ports?country=DE
+[{"_id":{"country":"DE","port":80},"count":3300},{"_id":{"country":"DE","port":22},"count":30}]
+
 ```
 
-#### Top Ten Ports Repeated in Honeypot Events
+#### `GET` Top Ports Repeated in Network Events
 ```json
-http://127.0.0.1:5000/api/events/top_ten_ports_in_honeypot_events
-[{"_id":80,"count":1140},{"_id":21,"count":71},{"_id":56017,"count":32},{"_id":64712,"count":31},{"_id":43518,"count":31},{"_id":39985,"count":31},{"_id":3518,"count":31},{"_id":1061,"count":31},{"_id":50774,"count":30},{"_id":43363,"count":30}]
+http://127.0.0.1:5000/api/events/network-events-ports
+[{"_id":{"country":"-","port":443},"count":250720},{"_id":{"country":"US","port":52692},"count":13871},{"_id":{"country":"DE","port":45142},"count":9941},{"_id":{"country":"DE","port":51092},"count":5930},{"_id":{"country":"DE","port":50898},"count":4801},{"_id":{"country":"DE","port":51012},"count":4635},{"_id":{"country":"DE","port":52034},"count":4002},{"_id":{"country":"DE","port":32898},"count":3632},{"_id":{"country":"DE","port":36110},"count":3503},{"_id":{"country":"DE","port":50718},"count":3341}]
+
+http://127.0.0.1:5000/api/events/network-events-ports?date=2019-05-07
+[{"_id":{"country":"-","port":443},"count":42318},{"_id":{"country":"US","port":52692},"count":13871},{"_id":{"country":"US","port":33662},"count":1274},{"_id":{"country":"DE","port":58576},"count":1208},{"_id":{"country":"US","port":57896},"count":887},{"_id":{"country":"US","port":33700},"count":728},{"_id":{"country":"US","port":33702},"count":677},{"_id":{"country":"US","port":59398},"count":555},{"_id":{"country":"DE","port":58556},"count":352},{"_id":{"country":"DE","port":58554},"count":285}]
+
+http://127.0.0.1:5000/api/events/network-events-ports?date=2019-05-07&country=US
+[{"_id":{"country":"US","port":52692},"count":13871},{"_id":{"country":"US","port":33662},"count":1274},{"_id":{"country":"US","port":57896},"count":887},{"_id":{"country":"US","port":33700},"count":728},{"_id":{"country":"US","port":33702},"count":677},{"_id":{"country":"US","port":59398},"count":555},{"_id":{"country":"US","port":37152},"count":242},{"_id":{"country":"US","port":50882},"count":204},{"_id":{"country":"US","port":59442},"count":139},{"_id":{"country":"US","port":44738},"count":101}]
+
+http://127.0.0.1:5000/api/events/network-events-ports?country=US
+[{"_id":{"country":"US","port":52692},"count":13871},{"_id":{"country":"US","port":41636},"count":3188},{"_id":{"country":"US","port":38320},"count":1924},{"_id":{"country":"US","port":33662},"count":1274},{"_id":{"country":"US","port":33308},"count":1060},{"_id":{"country":"US","port":45792},"count":1004},{"_id":{"country":"US","port":57896},"count":887},{"_id":{"country":"US","port":46668},"count":873},{"_id":{"country":"US","port":40872},"count":813},{"_id":{"country":"US","port":52204},"count":808}]
+
 ```
 
-#### Top Ten Ports Repeated in Honeypot Events By Date
+#### `GET` Honeypot Events
 ```json
-http://127.0.0.1:5000/api/events/top_ten_ports_in_honeypot_events_by_date?date=2018-07-16 
-[{"_id":80,"count":1138},{"_id":21,"count":68},{"_id":56017,"count":30},{"_id":64712,"count":29},{"_id":61573,"count":28},{"_id":43518,"count":28},{"_id":21471,"count":28},{"_id":47751,"count":27},{"_id":43363,"count":27},{"_id":35116,"count":27}]
+http://127.0.0.1:5000/api/events/honeypot-events
+[{"country":"DE","date":"2019-05-07 11:51:12","ip":"192.168.0.102","machine_name":"stockholm_server_1","module_name":"http/basic_auth_weak_password","port":80},{"country":"DE","date":"2019-05-07 11:51:12","ip":"192.168.0.102","machine_name":"stockholm_server_1","module_name":"http/basic_auth_weak_password","port":80},{"country":"DE","date":"2019-05-07 11:51:12","ip":"192.168.0.102","machine_name":"stockholm_server_1","module_name":"http/basic_auth_weak_password","port":80},{"country":"DE","date":"2019-05-07 11:51:12","ip":"192.168.0.102","machine_name":"stockholm_server_1","module_name":"http/basic_auth_weak_password","port":80},{"country":"DE","date":"2019-05-07 11:51:12","ip":"192.168.0.102","machine_name":"stockholm_server_1","module_name":"http/basic_auth_weak_password","port":80},{"country":"DE","date":"2019-05-07 11:51:12","ip":"192.168.0.102","machine_name":"stockholm_server_1","module_name":"http/basic_auth_weak_password","port":80},{"country":"DE","date":"2019-05-07 11:51:12","ip":"192.168.0.102","machine_name":"stockholm_server_1","module_name":"http/basic_auth_weak_password","port":80},{"country":"DE","date":"2019-05-07 11:51:12","ip":"192.168.0.102","machine_name":"stockholm_server_1","module_name":"http/basic_auth_weak_password","port":80},{"country":"DE","date":"2019-05-07 11:51:12","ip":"192.168.0.102","machine_name":"stockholm_server_1","module_name":"http/basic_auth_weak_password","port":80},{"country":"DE","date":"2019-05-07 11:51:13","ip":"192.168.0.102","machine_name":"stockholm_server_1","module_name":"http/basic_auth_weak_password","port":80}]
+
+http://127.0.0.1:5000/api/events/honeypot-events?date=2019-05-07
+[{"country":"DE","date":"2019-05-07 11:51:12","ip":"192.168.0.102","machine_name":"stockholm_server_1","module_name":"http/basic_auth_weak_password","port":80},{"country":"DE","date":"2019-05-07 11:51:12","ip":"192.168.0.102","machine_name":"stockholm_server_1","module_name":"http/basic_auth_weak_password","port":80},{"country":"DE","date":"2019-05-07 11:51:12","ip":"192.168.0.102","machine_name":"stockholm_server_1","module_name":"http/basic_auth_weak_password","port":80},{"country":"DE","date":"2019-05-07 11:51:12","ip":"192.168.0.102","machine_name":"stockholm_server_1","module_name":"http/basic_auth_weak_password","port":80},{"country":"DE","date":"2019-05-07 11:51:12","ip":"192.168.0.102","machine_name":"stockholm_server_1","module_name":"http/basic_auth_weak_password","port":80},{"country":"DE","date":"2019-05-07 11:51:12","ip":"192.168.0.102","machine_name":"stockholm_server_1","module_name":"http/basic_auth_weak_password","port":80},{"country":"DE","date":"2019-05-07 11:51:12","ip":"192.168.0.102","machine_name":"stockholm_server_1","module_name":"http/basic_auth_weak_password","port":80},{"country":"DE","date":"2019-05-07 11:51:12","ip":"192.168.0.102","machine_name":"stockholm_server_1","module_name":"http/basic_auth_weak_password","port":80},{"country":"DE","date":"2019-05-07 11:51:12","ip":"192.168.0.102","machine_name":"stockholm_server_1","module_name":"http/basic_auth_weak_password","port":80},{"country":"DE","date":"2019-05-07 11:51:13","ip":"192.168.0.102","machine_name":"stockholm_server_1","module_name":"http/basic_auth_weak_password","port":80}]
 ```
 
-#### Top Ten Ports Repeated in Hetwork Events
+#### `GET` Network Events
 ```json
-http://127.0.0.1:5000/api/events/top_ten_ports_in_network_events
-[{"_id":80,"count":462},{"_id":443,"count":444},{"_id":22,"count":48},{"_id":45952,"count":35},{"_id":50106,"count":34},{"_id":24622,"count":34},{"_id":61266,"count":33},{"_id":59598,"count":33},{"_id":57242,"count":33},{"_id":50799,"count":33}]
-```
+http://127.0.0.1:5000/api/events/network-events
+[{"country":"US","date":"2019-05-07 11:50:36","ip":"35.164.130.113","machine_name":"stockholm_server_1","port":51834},{"country":"-","date":"2019-05-07 11:51:12","ip":"192.168.0.102","machine_name":"stockholm_server_1","port":443},{"country":"US","date":"2019-05-07 11:51:12","ip":"104.18.73.113","machine_name":"stockholm_server_1","port":37532},{"country":"US","date":"2019-05-07 11:51:12","ip":"104.16.54.111","machine_name":"stockholm_server_1","port":42142},{"country":"US","date":"2019-05-07 11:51:12","ip":"104.16.54.111","machine_name":"stockholm_server_1","port":42140},{"country":"-","date":"2019-05-07 11:51:12","ip":"192.168.0.102","machine_name":"stockholm_server_1","port":443},{"country":"US","date":"2019-05-07 11:51:12","ip":"104.16.54.111","machine_name":"stockholm_server_1","port":42142},{"country":"-","date":"2019-05-07 11:51:12","ip":"192.168.0.102","machine_name":"stockholm_server_1","port":443},{"country":"US","date":"2019-05-07 11:51:12","ip":"104.18.73.113","machine_name":"stockholm_server_1","port":37532},{"country":"-","date":"2019-05-07 11:51:12","ip":"192.168.0.102","machine_name":"stockholm_server_1","port":443}]
 
-#### Top Ten Ports Repeated in Hetwork Events By Date
-```json
-http://127.0.0.1:5000/api/events/top_ten_ports_in_network_events_by_date?date=2018-07-16
-[{"_id":80,"count":459},{"_id":443,"count":441},{"_id":22,"count":42},{"_id":16735,"count":30},{"_id":24157,"count":29},{"_id":35982,"count":28},{"_id":31376,"count":28},{"_id":16355,"count":28},{"_id":60840,"count":27},{"_id":51046,"count":27}]
-```
+http://127.0.0.1:5000/api/events/network-events?date=2019-05-07
+[{"country":"US","date":"2019-05-07 11:50:36","ip":"35.164.130.113","machine_name":"stockholm_server_1","port":51834},{"country":"-","date":"2019-05-07 11:51:12","ip":"192.168.0.102","machine_name":"stockholm_server_1","port":443},{"country":"US","date":"2019-05-07 11:51:12","ip":"104.18.73.113","machine_name":"stockholm_server_1","port":37532},{"country":"US","date":"2019-05-07 11:51:12","ip":"104.16.54.111","machine_name":"stockholm_server_1","port":42142},{"country":"US","date":"2019-05-07 11:51:12","ip":"104.16.54.111","machine_name":"stockholm_server_1","port":42140},{"country":"-","date":"2019-05-07 11:51:12","ip":"192.168.0.102","machine_name":"stockholm_server_1","port":443},{"country":"US","date":"2019-05-07 11:51:12","ip":"104.16.54.111","machine_name":"stockholm_server_1","port":42142},{"country":"-","date":"2019-05-07 11:51:12","ip":"192.168.0.102","machine_name":"stockholm_server_1","port":443},{"country":"US","date":"2019-05-07 11:51:12","ip":"104.18.73.113","machine_name":"stockholm_server_1","port":37532},{"country":"-","date":"2019-05-07 11:51:12","ip":"192.168.0.102","machine_name":"stockholm_server_1","port":443}]
 
-#### Get Honeypot Events
-```json
-http://127.0.0.1:5000/api/events/get_honeypot_events
-[{"country":"-","date":"2018-07-16 17:59:09","ip":"127.0.0.2","module_name":"ftp/weak_password","port":21},{"country":"-","date":"2018-07-16 17:59:09","ip":"127.0.0.2","module_name":"ftp/weak_password","port":21},{"country":"-","date":"2018-07-16 17:59:10","ip":"127.0.0.2","module_name":"ftp/weak_password","port":21}]
-```
-
-#### Get Honeypot Events By Date
-```json
-http://127.0.0.1:5000/api/events/get_honeypot_events_by_date?date=2018-07-22&limit=1&skip=1
-[{"country":"-","date":"2018-07-22 01:26:20","ip":"192.168.1.112","module_name":"dummy insert","port":21}]
-```
-
-#### Get Network Events
-```json
-http://127.0.0.1:5000/api/events/get_network_events
-[{"country":"-","date":"2018-07-16 17:58:47","ip":"127.0.0.2","port":22},{"country":"-","date":"2018-07-16 17:58:51","ip":"127.0.0.3","port":22},{"country":"-","date":"2018-07-16 17:58:51","ip":"127.0.0.3","port":22},{"country":"-","date":"2018-07-16 17:58:51","ip":"127.0.0.3","port":22},{"country":"-","date":"2018-07-16 17:58:53","ip":"127.0.0.2","port":22}]
-```
-
-#### Get Network Events By Date
-```json
-http://127.0.0.1:5000/api/events/get_network_events_by_date?date=2018-07-21|2018-07-22
-[{"country":"-","date":"2018-07-21 23:00:23","ip":"192.168.1.39","port":3389},{"country":"-","date":"2018-07-21 23:00:23","ip":"192.168.1.80","port":3306},{"country":"-","date":"2018-07-21 23:00:23","ip":"192.168.1.217","port":3389},{"country":"-","date":"2018-07-21 23:00:23","ip":"192.168.1.3","port":3389},{"country":"-","date":"2018-07-21 23:00:23","ip":"192.168.1.127","port":3306},{"country":"-","date":"2018-07-21 23:00:23","ip":"192.168.1.39","port":25},{"date":"2018-07-21 23:00:23","ip":"192.168.1.63","port":5900},{"country":"-","date":"2018-07-21 23:00:23","ip":"192.168.1.83","port":3389},{"country":"-","date":"2018-07-21 23:00:23","ip":"192.168.1.157","port":25},{"country":"-","date":"2018-07-21 23:00:23","ip":"192.168.1.76","port":5900}]
-```
-
-#### Top Ten Countries in Honeypot Events
-```json
-http://127.0.0.1:5000/api/events/top_ten_countries_in_honeypot_events
-[{"_id":"CN","count":1343},{"_id":"NL","count":664}]
-```
-
-#### Top Ten Countries in Honeypot Events By Date
-```json
-http://127.0.0.1:5000/api/events/top_ten_countries_in_honeypot_events_by_date?date=2018-07-28
-[{"_id":"CN","count":143}]
-```
-
-#### Top Ten Countries in Network Events
-```json
-http://127.0.0.1:5000/api/events/top_ten_countries_in_network_events
-[{"_id":"CN","count":1443},{"_id":"NL","count":453}]
-```
-
-#### Top Ten Countries in Network Events By Date
-```json
-http://127.0.0.1:5000/api/events/top_ten_countries_in_network_events_by_date?date=2018-07-28
-[{"_id":"CN","count":167}]
-```
-
-#### Top Machine Names in Network Events
-```json
-http://127.0.0.1:5000/api/events/top_network_machine_names
-[{"_id":{"machine_name":"stockholm_server_1"},"count":65735}]
-```
-
-#### Top Machine Names in Honeypot Events
-```json
-http://127.0.0.1:5000/api/events/top_honeypot_machine_names
-[{"_id":{"machine_name":"stockholm_server_1"},"count":190}]
-```
-
-#### Top Network events IPs by Country
-```json
-http://127.0.0.1:5000/api/events/top_network_ips_by_country?country=DE
-[{"_id":{"country":"DE","ip":"129.143.66.13"},"count":27175},{"_id":{"country":"DE","ip":"129.143.66.12"},"count":16964},{"_id":{"country":"DE","ip":"129.143.66.14"},"count":15515},{"_id":{"country":"DE","ip":"31.13.92.52"},"count":6121},{"_id":{"country":"DE","ip":"185.60.216.53"},"count":4123},{"_id":{"country":"DE","ip":"104.111.215.135"},"count":877},{"_id":{"country":"DE","ip":"69.173.144.143"},"count":766},{"_id":{"country":"DE","ip":"52.59.128.192"},"count":638},{"_id":{"country":"DE","ip":"37.252.173.22"},"count":588},{"_id":{"country":"DE","ip":"37.252.173.27"},"count":574}]
-```
-
-#### Top Honeypot events IPs by Country
-```json
-http://127.0.0.1:5000/api/events/top_honeypot_ips_by_country?country=DE
-[{"_id":{"country":"DE","ip":"192.168.0.102"},"count":3330}]
-```
-
-#### Top Honeypot IPS by Country and by Date
-```json
-http://127.0.0.1:5000/api/events/top_honeypot_ips_by_country_by_date?country=DE&date=2019-05-18
-[{"_id":{"country":"DE","ip":"192.168.0.102"},"count":3123}]
-```
-
-#### Top Network events IPs by Country and by Date
-```json
-http://127.0.0.1:5000/api/events/top_network_ips_by_country_by_date?country=DE&date=2019-05-18
-[{"_id":{"country":"DE","ip":"129.143.66.13"},"count":25718},{"_id":{"country":"DE","ip":"129.143.66.12"},"count":15668},{"_id":{"country":"DE","ip":"129.143.66.14"},"count":15515},{"_id":{"country":"DE","ip":"31.13.92.52"},"count":6109},{"_id":{"country":"DE","ip":"185.60.216.53"},"count":4100},{"_id":{"country":"DE","ip":"104.111.215.135"},"count":877},{"_id":{"country":"DE","ip":"69.173.144.143"},"count":766},{"_id":{"country":"DE","ip":"52.59.128.192"},"count":638},{"_id":{"country":"DE","ip":"37.252.173.22"},"count":588},{"_id":{"country":"DE","ip":"37.252.173.27"},"count":574}]
 ```
