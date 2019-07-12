@@ -255,3 +255,28 @@ Any module may require to copy a file/service/configuration in the image, the ea
 # copy vsftpd.conf to /etc/vsftpd.conf
 COPY files/vsftpd.conf /etc/vsftpd.conf
 ```
+
+### Use Docker Options in Module Configuration
+
+To use extra docker options for each container of each module it is possible now using extra_docker_options in the module configuration for each module.
+For example as shown --volume can be used to share the volume between docker container and docker host.The other options can also be specified in the extra_docker_options and the container would be built according to the options mentioned for each module.
+
+```python
+#!/usr/bin/env python
+# -*- coding: utf-8 -*-
+
+def module_configuration():
+    """
+    module configuration
+
+    Returns:
+        JSON/Dict module configuration
+    """
+    return {
+        "username": "root",
+        "password": generate_token(16),
+        "extra_docker_options": ["--volume " + os.getcwd()+"/tmp/:/root/logs/"],
+        "module_processor": ModuleProcessor()
+    }
+
+```
