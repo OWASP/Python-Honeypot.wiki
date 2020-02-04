@@ -15,7 +15,7 @@
                                                __/ |
                                               |___/
 
-usage: Nettacker [-m SELECTED_MODULES] [-x EXCLUDED_MODULES]
+usage: OWASP Honeypot [-m SELECTED_MODULES] [-x EXCLUDED_MODULES]
                  [-s VIRTUAL_MACHINE_STORAGE_LIMIT]
                  [-r VIRTUAL_MACHINE_CONTAINER_RESET_FACTORY_TIME_SECONDS]
                  [--start-api-server] [--verbose] [--disable-colors] [-h]
