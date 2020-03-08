@@ -2,17 +2,16 @@
 
 OWASP Python Honeypot Project now currently supports 4 modules namely FTP(File Transfer Protocol) , SSH (Secure Socket Shell) , HTTPS (Hyper Text Transfer Protocol Secure) and ICS (Industrial control systems).
 
-1. **SSH**: 
+#### SSH
  When you deploy OWASP honeypot, it will deploy two docker containers each one of them with an sshd server running. The difference between them would be one of them has a weak password and the other one has a strong password. The weak password sshd server is used to monitor hacker activities like what commands does the hacker perform after getting logged in easily. The strong password sshd server is used to monitor what does hacker provides as username/passwords to get into the system. 
 As the system has a randomly generated password for the strong password module, it would **not** be that easy to log in to the system. Also for each attempt to SSH login, there are logs stored in the database as to what is being used as username and password by the hacker.
 
-2. **FTP **
+#### FTP
 There are two versions of this module namely weak password and strong password. The weak password is used to monitor what type of files /malware does the hacker upload once logged in easily to the system. The username and password is very easy to guess, typically username as "root" and password as "123456" ,so the hacker can get in easily. The strong password is again used to monitor the username and password used to log in to the system and then also the type of file uploaded by the hacker.Each of these activities are logged in the docker container and on a timely basis sent to the database to store as a record. The database used in this project is MongoDB.
-
-3. **HTTPS** \n
+#### HTTPS 
 This module has also two versions of this module namely weak password and strong password. Weak passwords is used to monitor the requests on the server and also if the hacker is trying Denial of Service attacks it can be easily detected by this module. Strong passwords would again track the username and passwords used by the attacker to get into the system.
 
-4. **ICS**
+### ICS
 Industrial Control Systems honeypot are designed to be easy to deploy, modify and extend. The SCADA HoneyNet Project is a framework that allows a single Linux machine to simulate multiple devices in SCADA (supervisory control and dataacquisition), DCS (distributed control system), andPLC (programmable logic controller) networks.
 The ICS Honeypot which is being used in our project is GasPot.
 GasPot is a honeypot that has been designed to simulate a Veeder Root Gaurdian AST. These Tank Gauges are common in the oil and gas industry for Gas Station tanks to help with Inventory of fuels. GasPot was designed to randomize as much as possible so no two instances look exactly the same.
