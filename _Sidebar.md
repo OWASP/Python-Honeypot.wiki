@@ -4,6 +4,7 @@
 
 * [[Home]]
 * [[Installation]]
+* [[Modules]]
 * [[Usage]]
 * [[API]]
 
