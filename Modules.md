@@ -11,7 +11,7 @@ There are two versions of this module namely weak password and strong password. 
 #### HTTPS 
 This module has also two versions of this module namely weak password and strong password. Weak passwords is used to monitor the requests on the server and also if the hacker is trying Denial of Service attacks it can be easily detected by this module. Strong passwords would again track the username and passwords used by the attacker to get into the system.
 
-### ICS
+#### ICS
 Industrial Control Systems honeypot are designed to be easy to deploy, modify and extend. The SCADA HoneyNet Project is a framework that allows a single Linux machine to simulate multiple devices in SCADA (supervisory control and dataacquisition), DCS (distributed control system), andPLC (programmable logic controller) networks.
 The ICS Honeypot which is being used in our project is GasPot.
 GasPot is a honeypot that has been designed to simulate a Veeder Root Gaurdian AST. These Tank Gauges are common in the oil and gas industry for Gas Station tanks to help with Inventory of fuels. GasPot was designed to randomize as much as possible so no two instances look exactly the same.
