@@ -7,6 +7,7 @@
 * [[Modules]]
 * [[Usage]]
 * [[API]]
+* [[Database]]
 
 ## Miscellaneous
 * [[Events]]
