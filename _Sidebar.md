@@ -8,7 +8,7 @@
 * [[Usage]]
 * [[API]]
 * [[Database]]
-* [[How-to-Contribute]]
+* [How to Contribute](How-to-Contribute)
 
 ## Miscellaneous
 * [[Events]]
