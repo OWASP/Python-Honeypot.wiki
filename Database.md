@@ -53,3 +53,19 @@ The format for credential events is
     "machine_name" : "stockholm_server_1"
 }
 ```
+
+#### File Change Events
+
+These are special type of events which is keeping track of the file path, modified by the hacker on the system as it is very easy to get into the system for weak password modules. Hence the file change events is integrated in modules like ssh/weak_password and ftp/weak_password.
+The format for file change events is
+```
+{
+    "_id" : ObjectId("5f18c1c3803c26c76f3c11bd"),
+    "file_path" : "/root/OWASP-Honeypot/tmp/ohp_ssh_weak_container/.bash_history",
+    "module_name" : "ssh/weak_password",
+    "date" : "2020-07-23 00:46:27",
+    "status" : "modified",
+    "machine_name" : "stockholm_server_1",
+    "is_directory" : False
+}
+```
