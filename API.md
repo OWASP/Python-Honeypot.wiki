@@ -43,6 +43,8 @@ By using this switch, you will start the API server without any authentication r
 | element      | string      |   yes | Used for filtering the events based on the type. Valid element : [ip, country,port,module_name, username, password,machine_name]| 
 | date      | string      |   no | used for filtering events by date | 
 | country      | string      |   no | used for filtering events by country | 
+
+
 **Success Response:**
   * **Code:** 200 
     **Content:** 
@@ -128,11 +130,11 @@ http://127.0.0.1:5000/api/events/count/network?date=2019-04-07 10:00:00|2019-05-
 
 #### `GET` Top IPs Repeated in Honeypot Events
 ```json
-http://127.0.0.1:5000/api/events/honeypot-events-ips
-[{"_id":{"country_ip_dest":"-","ip_dest":"192.168.0.102"},"count":3330}]
+127.0.0.1:5000/api/events/count/groupby/honeypot/ip
+[{"count":1691,"ip":"141.58.127.50"},{"count":12,"ip":"129.143.66.147"}]
 
-http://127.0.0.1:5000/api/events/honeypot-events-ips?date=2019-05-07
-[{"_id":{"country_ip_dest":"-","ip_dest":"192.168.0.102"},"count":190}]
+http://127.0.0.1:5000/api/events/count/groupby/honeypot/ip?date=2019-05-07
+[{"count":12,"ip":"129.143.66.147"}]
 
 http://127.0.0.1:5000/api/events/honeypot-events-ips?date=2019-05-07&country_ip_dest=DE
 [{"_id":{"country_ip_dest":"DE","ip_dest":"192.168.0.102"},"count":190}]
