@@ -131,22 +131,22 @@ http://127.0.0.1:5000/api/events/count/network?date=2019-04-07 10:00:00|2019-05-
 
 #### `GET` Top IPs Repeated in Honeypot Events
 ```json
-127.0.0.1:5000/api/events/count/groupby/honeypot/ip
+http://127.0.0.1:5000/api/events/count/groupby/honeypot/ip
 [{"count":1691,"ip":"141.58.127.50"},{"count":12,"ip":"129.143.66.147"}]
 
 http://127.0.0.1:5000/api/events/count/groupby/honeypot/ip?date=2019-05-07
 [{"count":12,"ip":"129.143.66.147"}]
 
-http://127.0.0.1:5000/api/events/honeypot-events-ips?date=2019-05-07&country_ip_dest=DE
-[{"_id":{"country_ip_dest":"DE","ip_dest":"192.168.0.102"},"count":190}]
+http://127.0.0.1:5000/api/events/count/groupby/honeypot/ip?date=2019-05-07&country=DE
+[{"count":190,"ip":"129.143.66.147"}]
 
-http://127.0.0.1:5000/api/events/honeypot-events-ips?country_ip_dest=DE
-[{"_id":{"country_ip_dest":"DE","ip_dest":"192.168.0.102"},"count":3330}]
+http://127.0.0.1:5000/api/events/count/groupby/honeypot/ip?country=DE
+[{"count":1691,"ip":"141.58.127.50"},{"count":12,"ip":"129.143.66.147"}]
 ```
 
 #### `GET` Top IPs Repeated in Network Events
 ```json
-http://127.0.0.1:5000/api/events/network-events-ips
+http://127.0.0.1:5000/api/events/network
 [{"_id":{"country_ip_dest":"-","ip_dest":"192.168.0.102"},"count":251050},{"_id":{"country_ip_dest":"DE","ip_dest":"129.143.66.13"},"count":27175},{"_id":{"country_ip_dest":"DE","ip_dest":"129.143.66.12"},"count":16964},{"_id":{"country_ip_dest":"DE","ip_dest":"129.143.66.14"},"count":15515},{"_id":{"country_ip_dest":"US","ip_dest":"104.27.69.56"},"count":13883},{"_id":{"country_ip_dest":"DE","ip_dest":"31.13.92.52"},"count":6121},{"_id":{"country_ip_dest":"DE","ip_dest":"185.60.216.53"},"count":4123},{"_id":{"country_ip_dest":"US","ip_dest":"172.217.18.14"},"count":3188},{"_id":{"country_ip_dest":"US","ip_dest":"216.58.205.228"},"count":2743},{"_id":{"country_ip_dest":"US","ip_dest":"173.194.164.155"},"count":2679}]
 
 http://127.0.0.1:5000/api/events/network-events-ips?date=2019-05-07
