@@ -90,6 +90,28 @@ By using this switch, you will start the API server without any authentication r
 ```
 
 
+#### Method: Get the list of pcap files stored in the file archive
+
+```
+  GET /api/pcap/explore
+```  
+
+  **URL Params**
+
+| Attribute        | Type           | Required  | Description |
+| ---------------- |:---------------:| --------:|  ---------------- |
+| date      | string      |   no | used for filtering events by date | 
+
+**Success Response:**
+  * **Code:** 200 
+    **Content:** 
+```json
+[]
+
+```
+
+
+
 
 
 ### Actions
