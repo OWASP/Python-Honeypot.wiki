@@ -111,6 +111,32 @@ By using this switch, you will start the API server without any authentication r
 ```
 
 
+#### Method: Download PCAP files
+```
+  GET /api/pcap/download
+```  
+
+  **URL Params**
+
+| Attribute        | Type           | Required  | Description |
+| ---------------- |:---------------:| --------:|  ---------------- |
+| _id      | string      |   yes | id of the PCAP file to download | 
+
+**Success Response:**
+  * **Code:** 200 
+    **Content:** 
+```json
+[]
+
+```
+ 
+**Error Response:** 
+  * **Code:** 404 Not found
+    **Content:** 
+```json
+{"msg":"file/path not found!","status":"error"}
+```
+
 
 
 
