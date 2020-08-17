@@ -6,6 +6,27 @@ By using this switch, you will start the API server without any authentication r
 * `limit` parameter default value is `10`, if you want to set it as unlimited, set it as `0`
 * `skip` parameter default value is `0`
 
+### API Endpoints
+#### Method: Get events count.
+```
+  GET /api/events/count/<event_type>
+```  
+  **URL Params**
+
+| Attribute        | Type           | Required  | Description |
+| ---------------- |:---------------:| --------:|  ---------------- |
+| event_type      | string | yes | type of event. Valid event types : [honeypot, all, network,credential,file,data ]|
+| date      | string      |   no | used for filtering events by date | 
+**Success Response:**
+  * **Code:** 200 
+    **Content:** `{"count":16161952,"date":null}`
+ 
+**Error Response:** 
+  * **Code:** 404 Not found
+    **Content:** `{"msg":"file/path not found!","status":"error"}`
+
+
+
 ### Actions
 
 #### `GET` Count All Events
@@ -29,46 +50,46 @@ http://127.0.0.1:5000/api/events/count/honeypot
 
 #### `GET` Count All Honeypot Events by Date
 ```json
-http://127.0.0.1:5000/api/events/count-honeypot-events?date=2019-05-07
-{"count_honeypot_events_by_date":190,"date":["2019-05-07 00:00:00","2019-05-07 23:59:59"]}
+http://127.0.0.1:5000/api/events/count/honeypot?date=2019-05-07
+{"count":190,"date":"2019-05-07"}
 ```
 
-#### `GET` Count All Netowork Events
+#### `GET` Count All Network Events
 ```json
-http://127.0.0.1:5000/api/events/count-network-events
-{"count_network_events":413105}
+http://127.0.0.1:5000/api/events/count/network
+{"count":16108401,"date":null}
 ```
 
 #### `GET` Count All Network Events by Date
 ```json
-http://127.0.0.1:5000/api/events/count-network-events?date=2019-05-07
-{"count_network_events_by_date":65735,"date":["2019-05-07 00:00:00","2019-05-07 23:59:59"]}
+http://127.0.0.1:5000/api/events/count/network?date=2019-05-07
+{"count":65735,"date":"2019-05-07"}
 ```
 
 
 ### Date Types
 #### Type 1
 ```json
-http://127.0.0.1:5000/api/events/count-network-events?date=2019-05-07
-{"count_network_events_by_date":65735,"date":["2019-05-07 00:00:00","2019-05-07 23:59:59"]}
+http://127.0.0.1:5000/api/events/count/network?date=2019-05-07
+{"count":65735,"date":"2019-05-07"}
 ```
 
 #### Type 2
 ```json
-http://127.0.0.1:5000/api/events/count-network-events?date=2019-04-07|2019-05-07
-{"count_network_events_by_date":65735,"date":["2019-04-07 00:00:00","2019-05-07 23:59:59"]}
+http://127.0.0.1:5000/api/events/count/network?date=2019-04-07|2019-05-07
+{"count":65735,"date":"2019-04-07|2019-05-07"}
 ```
 
 #### Type 3
 ```json
-http://127.0.0.1:5000/api/events/count-network-events?date=2019-04-07 10:00:00
-{"count_network_events_by_date":0,"date":["2019-04-07 10:00:00","2019-04-07 23:59:59"]}
+http://127.0.0.1:5000/api/events/count/network?date=2019-04-07 10:00:00
+{"count":0,"date":"2019-04-07 10:00:00"}
 ```
 
 #### Type 4
 ```json
-http://127.0.0.1:5000/api/events/count-network-events?date=2019-04-07 10:00:00|2019-05-07 12:00:00
-{"count_network_events_by_date":65735,"date":["2019-04-07 10:00:00","2019-05-07 12:00:00"]}
+http://127.0.0.1:5000/api/events/count/network?date=2019-04-07 10:00:00|2019-05-07 12:00:00
+{"count":65735,"date":"2019-04-07 10:00:00|2019-05-07 12:00:00"}
 ```
 
 #### `GET` Top IPs Repeated in Honeypot Events
