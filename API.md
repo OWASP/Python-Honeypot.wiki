@@ -61,6 +61,34 @@ By using this switch, you will start the API server without any authentication r
 {"msg":"file/path not found!","status":"error"}
 ```
 
+#### Method: Get events data
+```
+  GET /api/events/explore/<event_type>
+```  
+
+  **URL Params**
+
+| Attribute        | Type           | Required  | Description |
+| ---------------- |:---------------:| --------:|  ---------------- |
+| event_type      | string | yes | type of event. Valid event types : [honeypot, all, network,credential,file,data ]|
+| date      | string      |   no | used for filtering events by date | 
+| module_name      | string      |   no | one of the module names supported by the framework. eg: ssh/weak_password | 
+
+**Success Response:**
+  * **Code:** 200 
+    **Content:** 
+```json
+[{"count":1703,"country":"DE"}]
+
+```
+ 
+**Error Response:** 
+  * **Code:** 404 Not found
+    **Content:** 
+```json
+{"msg":"file/path not found!","status":"error"}
+```
+
 
 
 
