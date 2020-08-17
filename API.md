@@ -19,11 +19,45 @@ By using this switch, you will start the API server without any authentication r
 | date      | string      |   no | used for filtering events by date | 
 **Success Response:**
   * **Code:** 200 
-    **Content:** `{"count":16161952,"date":null}`
+    **Content:**
+```json
+{"count":16161952,"date":null}
+```
+**Error Response:** 
+  * **Code:** 404 Not found
+    **Content:** 
+```json
+{"msg":"file/path not found!","status":"error"}
+```
+
+
+#### Method: Get top ten repeated elements in honeypot events
+```
+  GET /api/events/count/groupby/<event_type>/<element>
+```  
+  **URL Params**
+
+| Attribute        | Type           | Required  | Description |
+| ---------------- |:---------------:| --------:|  ---------------- |
+| event_type      | string | yes | type of event. Valid event types : [honeypot, all, network,credential,file,data ]|
+| element      | string      |   yes | Used for filtering the events based on the type. Valid element : [ip, country,port,module_name, username, password,machine_name]| 
+| date      | string      |   no | used for filtering events by date | 
+| country      | string      |   no | used for filtering events by country | 
+**Success Response:**
+  * **Code:** 200 
+    **Content:** 
+```json
+[{"count":1703,"country":"DE"}]
+
+```
  
 **Error Response:** 
   * **Code:** 404 Not found
-    **Content:** `{"msg":"file/path not found!","status":"error"}`
+    **Content:** 
+```json
+{"msg":"file/path not found!","status":"error"}
+```
+
 
 
 
