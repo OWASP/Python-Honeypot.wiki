@@ -249,37 +249,7 @@ http://127.0.0.1:5000/api/events/network-events-ips?limit=2&skip=5
 
 ```
 
-#### `GET` Top Ports Repeated in Honeypot Events
-```json
-http://127.0.0.1:5000/api/events/honeypot-events-ports
-[{"_id":{"country_ip_dest":"DE","port":80},"count":3300},{"_id":{"country_ip_dest":"DE","port":22},"count":30}]
 
-http://127.0.0.1:5000/api/events/honeypot-events-ports?date=2019-05-07
-[{"_id":{"country_ip_dest":"DE","port":80},"count":190}]
-
-http://127.0.0.1:5000/api/events/honeypot-events-ports?date=2019-05-07&country_ip_dest=DE
-[{"_id":{"country_ip_dest":"DE","port":80},"count":190}]
-
-http://127.0.0.1:5000/api/events/honeypot-events-ports?country_ip_dest=DE
-[{"_id":{"country_ip_dest":"DE","port":80},"count":3300},{"_id":{"country_ip_dest":"DE","port":22},"count":30}]
-
-```
-
-#### `GET` Top Ports Repeated in Network Events
-```json
-http://127.0.0.1:5000/api/events/network-events-ports
-[{"_id":{"country_ip_dest":"-","port":443},"count":250720},{"_id":{"country_ip_dest":"US","port":52692},"count":13871},{"_id":{"country_ip_dest":"DE","port":45142},"count":9941},{"_id":{"country_ip_dest":"DE","port":51092},"count":5930},{"_id":{"country_ip_dest":"DE","port":50898},"count":4801},{"_id":{"country_ip_dest":"DE","port":51012},"count":4635},{"_id":{"country_ip_dest":"DE","port":52034},"count":4002},{"_id":{"country_ip_dest":"DE","port":32898},"count":3632},{"_id":{"country_ip_dest":"DE","port":36110},"count":3503},{"_id":{"country_ip_dest":"DE","port":50718},"count":3341}]
-
-http://127.0.0.1:5000/api/events/network-events-ports?date=2019-05-07
-[{"_id":{"country_ip_dest":"-","port":443},"count":42318},{"_id":{"country_ip_dest":"US","port":52692},"count":13871},{"_id":{"country_ip_dest":"US","port":33662},"count":1274},{"_id":{"country_ip_dest":"DE","port":58576},"count":1208},{"_id":{"country_ip_dest":"US","port":57896},"count":887},{"_id":{"country_ip_dest":"US","port":33700},"count":728},{"_id":{"country_ip_dest":"US","port":33702},"count":677},{"_id":{"country_ip_dest":"US","port":59398},"count":555},{"_id":{"country_ip_dest":"DE","port":58556},"count":352},{"_id":{"country_ip_dest":"DE","port":58554},"count":285}]
-
-http://127.0.0.1:5000/api/events/network-events-ports?date=2019-05-07&country_ip_dest=US
-[{"_id":{"country_ip_dest":"US","port":52692},"count":13871},{"_id":{"country_ip_dest":"US","port":33662},"count":1274},{"_id":{"country_ip_dest":"US","port":57896},"count":887},{"_id":{"country_ip_dest":"US","port":33700},"count":728},{"_id":{"country_ip_dest":"US","port":33702},"count":677},{"_id":{"country_ip_dest":"US","port":59398},"count":555},{"_id":{"country_ip_dest":"US","port":37152},"count":242},{"_id":{"country_ip_dest":"US","port":50882},"count":204},{"_id":{"country_ip_dest":"US","port":59442},"count":139},{"_id":{"country_ip_dest":"US","port":44738},"count":101}]
-
-http://127.0.0.1:5000/api/events/network-events-ports?country_ip_dest=US
-[{"_id":{"country_ip_dest":"US","port":52692},"count":13871},{"_id":{"country_ip_dest":"US","port":41636},"count":3188},{"_id":{"country_ip_dest":"US","port":38320},"count":1924},{"_id":{"country_ip_dest":"US","port":33662},"count":1274},{"_id":{"country_ip_dest":"US","port":33308},"count":1060},{"_id":{"country_ip_dest":"US","port":45792},"count":1004},{"_id":{"country_ip_dest":"US","port":57896},"count":887},{"_id":{"country_ip_dest":"US","port":46668},"count":873},{"_id":{"country_ip_dest":"US","port":40872},"count":813},{"_id":{"country_ip_dest":"US","port":52204},"count":808}]
-
-```
 
 #### `GET` Honeypot Events
 ```json
