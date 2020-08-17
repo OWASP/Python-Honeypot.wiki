@@ -10,21 +10,21 @@ By using this switch, you will start the API server without any authentication r
 
 #### `GET` Count All Events
 ```json
-http://127.0.0.1:5000/api/events/count-all-events
-{"count_all_events":416435}
+http://127.0.0.1:5000/api/events/count/all
+{"count":16161952,"date":null}
 ```
 
 
 #### `GET` Count All Events By Date
 ```json
-http://127.0.0.1:5000/api/events/count-all-events?date=2019-05-07
-{"count_all_events_by_date":65925,"date":["2019-05-07 00:00:00","2019-05-07 23:59:59"]}
+http://127.0.0.1:5000/api/events/count/all?date=2019-05-07
+{"count":65925,"date":"2019-05-07"}
 ```
 
 #### `GET` Count All Honeypot Events
 ```json
-http://127.0.0.1:5000/api/events/count-honeypot-events
-{"count_honeypot_events":3330}
+http://127.0.0.1:5000/api/events/count/honeypot
+{"count":53505,"date":null}
 ```
 
 #### `GET` Count All Honeypot Events by Date
