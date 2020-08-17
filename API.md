@@ -137,6 +137,18 @@ By using this switch, you will start the API server without any authentication r
 {"msg":"file/path not found!","status":"error"}
 ```
 
+#### Method: Get modules list
+```
+  GET /api/core/list/modules
+```  
+
+**Success Response:**
+  * **Code:** 200 
+    **Content:** 
+```json
+["ftp/weak_password","ftp/strong_password","ics/veeder_root_guardian_ast","ssh/weak_password","ssh/strong_password","http/basic_auth_strong_password","http/basic_auth_weak_password","smtps/strong_password","smtp/strong_password"]
+
+```
 
 
 
