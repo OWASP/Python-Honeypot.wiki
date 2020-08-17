@@ -15,8 +15,9 @@ By using this switch, you will start the API server without any authentication r
 
 | Attribute        | Type           | Required  | Description |
 | ---------------- |:---------------:| --------:|  ---------------- |
-| event_type      | string | yes | type of event. Valid event types : [honeypot, all, network,credential,file,data ]|
+| event_type      | string | yes | type of event. Valid event types : [honeypot, all, network,credential,file,data ] |
 | date      | string      |   no | used for filtering events by date | 
+
 **Success Response:**
   * **Code:** 200 
     **Content:**
