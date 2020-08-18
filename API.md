@@ -156,7 +156,7 @@ curl http://localhost:5000/api/pcap/download?md5=282e14c5b89ff2af63f4146fbd0a6c6
 
 
 
-### Actions
+### Few examples of the API
 
 #### `GET` Count All Events
 ```json
