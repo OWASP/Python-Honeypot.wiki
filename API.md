@@ -40,7 +40,7 @@ By using this switch, you will start the API server without any authentication r
 
 | Attribute        | Type           | Required  | Description |
 | ---------------- |:---------------:| --------:|  ---------------- |
-| event_type      | string | yes | type of event. Valid event types : [honeypot, all, network,credential,file,data ]|
+| event_type      | string | yes | type of event. Valid event types : [honeypot, network,credential,file,data ]|
 | element      | string      |   yes | Used for filtering the events based on the type. Valid element : [ip, country,port,module_name, username, password,machine_name]| 
 | date      | string      |   no | used for filtering events by date | 
 | country      | string      |   no | used for filtering events by country | 
@@ -70,7 +70,7 @@ By using this switch, you will start the API server without any authentication r
 
 | Attribute        | Type           | Required  | Description |
 | ---------------- |:---------------:| --------:|  ---------------- |
-| event_type      | string | yes | type of event. Valid event types : [honeypot, all, network,credential,file,data ]|
+| event_type      | string | yes | type of event. Valid event types : [honeypot, network,credential,file,data ]|
 | date      | string      |   no | used for filtering events by date | 
 | module_name      | string      |   no | one of the module names supported by the framework. eg: ssh/weak_password | 
 
