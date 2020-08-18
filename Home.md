@@ -18,9 +18,6 @@ We appreciate any contribution, ideas, feedback. feel free to contact us by crea
 
 * OWASP Page: https://www.owasp.org/index.php/OWASP_Python_Honeypot
 * Github: https://github.com/zdresearch/OWASP-Honeypot
-* Slack: x
-* Mailing List: x
-* Docker Image: x
 * OpenHub: https://www.openhub.net/p/OWASP-Honeypot
 * Wiki: https://github.com/zdresearch/OWASP-Honeypot/wiki
-* **Donate**: x
+* **Donate**: https://github.com/sponsors/zdresearch
