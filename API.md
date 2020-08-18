@@ -237,15 +237,12 @@ http://127.0.0.1:5000/api/events/count/groupby/honeypot/ip?country=DE
 Or you can change the limit (default: 10) and/or skip (default: 0) in ***ALL*** **Array-Based Results** actions.
 
 ```json
-http://127.0.0.1:5000/api/events/network-events-ips?limit=1
-[{"_id":{"country_ip_dest":"DE","ip_dest":"192.168.0.102"},"count":251050}]
+127.0.0.1:5000/api/events/explore/network?limit=1
+[{"country":"US","date":"2019-05-07 11:50:36","ip":"35.164.130.113","machine_name":"stockholm_server_1","port":51834}]
 
 
-http://127.0.0.1:5000/api/events/network-events-ips?limit=1&skip=1
-[{"_id":{"country_ip_dest":"DE","ip_dest":"129.143.66.13"},"count":27175}]
-
-http://127.0.0.1:5000/api/events/network-events-ips?limit=2&skip=5
-[{"_id":{"country_ip_dest":"DE","ip_dest":"31.13.92.52"},"count":6121},{"_id":{"country_ip_dest":"DE","ip_dest":"185.60.216.53"},"count":4123}]
+http://127.0.0.1:5000/api/events/explore/network?limit=1&skip=1
+[{"country":"DE","date":"2019-05-07 11:51:12","ip":"192.168.0.102","machine_name":"stockholm_server_1","port":443}]
 
 ```
 
