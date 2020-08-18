@@ -125,8 +125,12 @@ By using this switch, you will start the API server without any authentication r
 **Success Response:**
   * **Code:** 200 
     **Content:** 
-```json
-[]
+```
+curl http://localhost:5000/api/pcap/download?md5=282e14c5b89ff2af63f4146fbd0a6c68 > f.pcap
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+100  280k    0  280k    0     0  8484k      0 --:--:-- --:--:-- --:--:-- 8484k
+
 
 ```
  
