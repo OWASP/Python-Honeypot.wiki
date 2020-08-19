@@ -97,7 +97,7 @@ The file archive database is used to store the network captured files using the 
 - `fs.files`: stores file metadata
 - `fs.chunks`: stores binary chunks of the file
 
-#### Files colection
+#### Files collection
 
 The format of the data stored here is:
 
