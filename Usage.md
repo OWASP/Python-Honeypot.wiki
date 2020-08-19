@@ -84,7 +84,13 @@ log_end_msg $?
 ### `-r`, `--vm-reset-factory-time` to prevent being a zombie or botnet, you can reset the container every period of time by using this switch. the input is seconds. so if you want to reset every one hour its `-r 3600`
 
 ### `--start-api-server`
-by using this switch, you will start the API server without any authentication required! to enable the authentication, set `api_access_without_key` as `True` in [config.py](https://github.com/zdresearch/OWASP-Honeypot/blob/master/config.py). the authentication key must send as parameter `key` in every request (could be set as Cookie, GET, POST).
+By using this switch, you will start the API server without any authentication required! to enable the authentication, set `api_access_without_key` as `True` in [config.py](https://github.com/zdresearch/OWASP-Honeypot/blob/master/config.py). the authentication key must send as parameter `key` in every request (could be set as Cookie, GET, POST).
+
+### `--store-pcap`
+This flag sets the "store_network_captured_files" parameter as `true`. It will store the network traffic into "pcap" files.
+
+### `-t`, `--split-pcap-file-timeout`
+This flag is used to set the timeout values that will be used to split the "pcap" files. Default value is 3600 (i.e 1 hour).
 
 ### `--verbose`
 To see more information while running the OWASP Honeypot
@@ -214,7 +220,7 @@ def user_configuration():
 ```
 
 ## Modules Configuration
-### Category Configuration `lib\modules\ftp\__init__.py`
+### Category Configuration `modules\ftp\__init__.py`
 every category (e.g. `ftp`, `http`, `ssh`) have their own configuration in `__init__.py`. feel free to customize them.
 
 ```python
@@ -237,12 +243,11 @@ def category_configuration():
     }
 ```
 
-### Module Configuration `lib\modules\ftp\weak_password\__init__.py`
+### Module Configuration `modules\ftp\weak_password\__init__.py`
 every module (e.g. `ftp/weak_password`) have their own configuration in `__init__.py`. feel free to customize them.
 ```python
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
-
 
 def module_configuration():
     """
@@ -253,13 +258,15 @@ def module_configuration():
     """
     return {
         "username": "admin",
-        "password": "admin"
+        "password": "admin",
+        "extra_docker_options": ["--volume {0}/tmp/ohp_ftp_weak_container/:/root:z".format(os.getcwd())],
+        "module_processor": ModuleProcessor()
     }
 ```
 
 #### Use Multiple Module in the Same Category
 
-To use multiple modules in the same category and avoid ports confliction, you must replace the `real_machine_port_number` by adding it to modules. you can replace **ANY** category configuration by adding the keys to the module configuration.
+To use multiple modules in the same category and avoid ports confliction, you must replace the `real_machine_port_number` by adding them to modules. you can replace **ANY** category configuration by adding the keys to the module configuration.
 
 ```python
 #!/usr/bin/env python
@@ -293,7 +300,7 @@ COPY files/vsftpd.conf /etc/vsftpd.conf
 ### Use Docker Options in Module Configuration
 
 To use extra docker options for each container of each module it is possible now using extra_docker_options in the module configuration for each module.
-For example as shown --volume can be used to share the volume between docker container and docker host.The other options can also be specified in the extra_docker_options and the container would be built according to the options mentioned for each module.
+For example, as shown --volume can be used to share the volume between docker container and docker host. The other options can also be specified in the extra_docker_options and the container would be built according to the options mentioned for each module.
 
 ```python
 #!/usr/bin/env python
@@ -317,48 +324,50 @@ def module_configuration():
 
 ### ModuleProcessor class for each module
 
-In the module configuration for each module there is moduleprocessor class added which is used to grab the log the files obtained from the docker container or do some other needed process.
+In the module configuration for each module, there is moduleprocessor class added which is used to grab the log the files obtained from the docker container or do some other needed process.
 Now it is being used to store the logs obtained from the docker container regarding the honeypot activities into the database.
 
 ```python
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
 
+LOGFILE = 'tmp/ohp_ssh_strong_password_creds_logs.txt'
+LOGFILE_DUMP = 'tmp/ohp_ssh_strong_password_creds_logs.json'
+
+
 class ModuleProcessor:
     """
-    this is the processor to run after docker machine is up to grab the log files or do other needed process...
+    this is the processor to run after docker machine is up to grab the
+    log files or do other needed process...
     """
 
     def __init__(self):
         self.kill_flag = False
-        self.log_filename = 'tmp/ohp_ssh_strong_password_creds_logs.txt'
-        self.log_filename_dump = 'tmp/ohp_ssh_strong_password_creds_logs.json'
 
     def processor(self):
         """
-        processor function will be called as a new thread and will be die when kill_flag is True
-        :return:
+        processor function will be called as a new thread and will be
+        die when kill_flag is True
         """
-        if os.path.exists(self.log_filename):
-            os.remove(self.log_filename)  # remove if exist from past
+        if os.path.exists(LOGFILE):
+            os.remove(LOGFILE)  # remove if exist from past
         while not self.kill_flag:
-            if os.path.exists(self.log_filename):
-                os.rename(self.log_filename, self.log_filename_dump)
-                data_dump = open(self.log_filename_dump).readlines()
-                machine_name = network_configuration()["real_machine_identifier_name"]
+            if os.path.exists(LOGFILE):
+                os.rename(LOGFILE, LOGFILE_DUMP)
+                data_dump = open(LOGFILE_DUMP).readlines()
                 for data in data_dump:
                     data = json.loads(data)
-                    insert_honeypot_events_from_module_processor(
-                        data['ip'],
-                        data['username'],
-                        data['password'],
-                        data['module_name'],
-                        data['date'],
-                        machine_name
+                    insert_to_credential_events_collection(
+                        CredentialEvent(
+                            ip=data['ip'],
+                            username=data['username'],
+                            password=data['password'],
+                            module_name=data['module_name'],
+                            date=data['date']
+                        )
                     )
-                os.remove(self.log_filename_dump)
+                os.remove(LOGFILE_DUMP)
             time.sleep(0.1)
-
 ```
 
-In this example it is copying the honeypot logs into an another file , then inserts into the database and sleeps for 0.1s.
+In this example it is copying the honeypot logs into another file, then inserts into the database and sleeps for 0.1s.
