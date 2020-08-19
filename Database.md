@@ -1,16 +1,18 @@
-### Database Explained
+## Database Explained
 
 OWASP Python Honeypot Project currently uses MongoDB to store the data in the server where the OWASP Honeypot is running. That means the server where OWASP Honeypot is running should have MongoDB installed.
 
-Running the honeypot modules would result in the creation of 2 databases-
+Running the honeypot modules would result in the creation of two databases-
 - `ohp_events`: for storing event data
 - `ohp_file_archive`: for storing network captured files
 
-The following collections would be created in the database `ohp_events`-
+### OHP Events
+
+The following collections would be created in the database `ohp_events`:
 #### Honeypot Events
 
 There is Honeypot events queue which is being maintained for inserting all the honeypot events in the bulk insert as each bulk insert is faster than instantiating insert for each of the records.
-The format of the data inserted is 
+The format of the data inserted is:
 ```
 {
     "_id" : ObjectId("5d095f03ccda7442f6be6af7"),
@@ -28,7 +30,7 @@ The format of the data inserted is
 
 All the network events data is separated from the honeypot events as they are not harmful to the server running.
 Network events can also be used for analysis and hence they are stored in a separate table.
-The format of data in the network events collection is
+The format of data in the network events collection is:
 ```
 {
     "_id" : ObjectId("5cd155104b23fe10ea88f97e"),
@@ -43,8 +45,8 @@ The format of data in the network events collection is
 
 #### Credential Events
 
-There is a special type of event which stores credentials that are obtained from the modules like ssh/strong_password, ftp/strong_password,  http/basic_auth_strong_password and smtp/strong_password
-The format of data in the credential events collection is 
+There is a special type of event which stores credentials that are obtained from the modules like ssh/strong_password, ftp/strong_password,  http/basic_auth_strong_password and smtp/strong_password.
+The format of data in the credential events collection is:
 ```
 {
     "_id" : ObjectId("5d504507cb1355b3e3ed7e28"),
@@ -61,7 +63,7 @@ The format of data in the credential events collection is
 #### File Change Events
 
 These are different type of events which is keeping track of the file path, modified by the hacker on the system as it is very easy to get into the system for weak password modules. Hence the file change events are integrated into modules like ssh/weak_password and ftp/weak_password.
-The format of data in file change events collection is
+The format of data in file change events collection is:
 ```
 {
     "_id" : ObjectId("5f18c1c3803c26c76f3c11bd"),
@@ -74,7 +76,7 @@ The format of data in file change events collection is
 }
 ```
 
-### Data Event
+#### Data Event
 These are the events used to store data collected from modules like _smtp_ and _ics_.
 The format of data in the data events collection is:
 ```
@@ -86,5 +88,41 @@ The format of data in the data events collection is:
     "data": "helo client.mydomain.com",
     "country": "-",
     "machine_name": "stockholm_server_1"
+}
+```
+
+### OHP File Archive
+
+The file archive database is used to store the network captured files using the __GridFS__ tool. GridFS is a specification for storing and retrieving large files (exceeding 16 MB). It uses two collections to store a single file:
+- `fs.files`: stores file metadata
+- `fs.chunks`: stores binary chunks of the file
+
+#### Files colection
+
+The format of the data stored here is:
+
+```
+{
+  "_id": ObjectId("5f3453140c86f676b155b473"),
+  "filename": "captured-traffic-1597264650.pcap",
+  "date": "2020-08-12 22:37:30",
+  "splitTimeout": 10,
+  "md5": "c3c8dd5dc29f5ddcef552b6d3d8e2ce3",
+  "chunkSize": 261120,
+  "length": 16384,
+  "uploadDate": "2020-08-12T20:37:40.757+00:00"
+}
+```
+
+
+#### Chunks collection
+
+The format of the data is:
+```
+{
+  "_id" : ObjectId("5f33bab2e938f7803705a6c8"),
+  "files_id" : ObjectId("5f33bab2e938f7803705a6c7"),
+  "n" : 0,
+  "data" : Binary('Cg0NCrQAAABNPCsaAQAAAP//////////AgA2AEludGVsKFIpIENvcmUoVE0pIGk3LTk3NTBIIENQVSBAIDIuNjBHSHogKHdpdGgg...', 0)
 }
 ```
