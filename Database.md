@@ -76,7 +76,7 @@ The format of data in file change events collection is:
 }
 ```
 
-#### Data Event
+#### Data Events
 These are the events used to store data collected from modules like _smtp_ and _ics_.
 The format of data in the data events collection is:
 ```
