@@ -286,7 +286,7 @@ def module_configuration():
 ```
 
 ### Copy a File To Docker Image
-Any module may require to copy a file/service/configuration in the image, the easiest way to do this in the framework, you can use docker `COPY` or `ADD` command in Dockerfile, but you must locate your all of files in `lib/category/module/files`.
+Any module may require to copy a file/service/configuration in the image, the easiest way to do this in the framework, you can use docker `COPY` or `ADD` command in Dockerfile, but you must locate your all of files in `module/protocol/moduleOrType/files`.
 
 ```Dockerfile
 # copy vsftpd.conf to /etc/vsftpd.conf
@@ -320,7 +320,7 @@ def module_configuration():
 
 ### ModuleProcessor class for each module
 
-In the module configuration for each module, there is moduleprocessor class added which is used to grab the log the files obtained from the docker container or do some other needed process.
+In the module configuration for each module, there is module processor class added which is used to grab the log the files obtained from the docker container or do some other needed process.
 Now it is being used to store the logs obtained from the docker container regarding the honeypot activities into the database.
 
 ```python
