@@ -286,7 +286,7 @@ def module_configuration():
 ```
 
 ### Copy a File To Docker Image
-Any module may require to copy a file/service/configuration in the image, the easiest way to do this in the framework, you can use docker `COPY` or `ADD` command in Dockerfile, but you must locate your all of files in `module/protocol/moduleOrType/files`.
+Any module may require to copy a file/service/configuration in the image, the easiest way to do this in the framework, you can use docker `COPY` or `ADD` command in Dockerfile, but you must locate your all of files in `modules/protocol/moduleOrType/files`.
 
 ```Dockerfile
 # copy vsftpd.conf to /etc/vsftpd.conf
@@ -318,7 +318,7 @@ def module_configuration():
 
 ```
 
-### ModuleProcessor class for each module
+### ModuleProcessor class for some modules if required
 
 In the module configuration for each module, there is module processor class added which is used to grab the log the files obtained from the docker container or do some other needed process.
 Now it is being used to store the logs obtained from the docker container regarding the honeypot activities into the database.
@@ -326,6 +326,12 @@ Now it is being used to store the logs obtained from the docker container regard
 ```python
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
+import time
+import os
+import json
+from core.compatible import generate_token
+from database.connector import insert_to_credential_events_collection
+from database.datatypes import CredentialEvent
 
 LOGFILE = 'tmp/ohp_ssh_strong_password_creds_logs.txt'
 LOGFILE_DUMP = 'tmp/ohp_ssh_strong_password_creds_logs.json'
