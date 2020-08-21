@@ -130,7 +130,6 @@ real_machine_ip_address = socket.gethostbyname(socket.gethostname())
 def api_configuration():
     """
     API Config (could be modify by user)
-
     Returns:
         a JSON with API configuration
     """
@@ -168,7 +167,6 @@ def api_configuration():
 def network_configuration():
     """
     network configuration
-
     Returns:
         JSON/Dict network configuration
     """
@@ -193,7 +191,6 @@ def network_configuration():
 def docker_configuration():
     """
     docker configuration
-
     Returns:
         JSON/Dict docker configuration
     """
@@ -207,7 +204,6 @@ def docker_configuration():
 def user_configuration():
     """
         user configuration
-
     Returns:
         JSON/Dict user configuration
     """
