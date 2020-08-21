@@ -13,6 +13,7 @@ We appreciate any contribution, ideas, feedback. feel free to contact us by crea
 ##### ***NO WARRANTY! USE WITH YOUR OWN RESPONSIBILITY!***
 ##### ***DO NOT USE IT ON THE SAME SERVER(S)/NETWORK WHICH YOU HAVING YOUR PRODUCT/INFORMATION/SENSIBLE DATA***
 
+![ssh_strong_password](https://user-images.githubusercontent.com/16983076/90797953-957a7080-e311-11ea-994b-12c99115a7f6.gif)
 
 ## Links
 
