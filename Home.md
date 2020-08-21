@@ -5,7 +5,7 @@
 <img src="https://raw.githubusercontent.com/zdresearch/OWASP-Honeypot/master/web/static/img/owasp.png" width="500">
 
 
-OWASP Honeypot is an open-source software in Python language which designed for creating honeypot and honeynet in an easy and secure way! This project is compatible with Python 3.x and tested on Windows, Mac OS X, and [Linux](https://github.com/zdresearch/OWASP-Honeypot/actions).
+OWASP Honeypot is an open-source software in Python language which designed for creating honeypot and honeynet in an easy and secure way! This project is compatible with Python 3.x and tested on Mac OS X, and [Linux](https://github.com/zdresearch/OWASP-Honeypot/actions).
 
 We appreciate any contribution, ideas, feedback. feel free to contact us by creating an issue or send me an email directly [ali.razmjoo@owasp.org](mailto:ali.razmjoo@owasp.org). Please notice, every time you run the honeypot, it will remove and update the virtual machine, so internet access required for the host!
 
