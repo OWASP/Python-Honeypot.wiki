@@ -7,6 +7,7 @@
 #### Start
 * use `python ohp.py --help` to see the help menu, once you run the project, it will use the [default configuration](https://github.com/zdresearch/OWASP-Honeypot/blob/master/config.py).
 * you must configure the database (**MongoDB**) and modify the [default configuration](https://github.com/zdresearch/OWASP-Honeypot/blob/master/config.py). You can use MongoDB on the same host too.
+* You can run the API server on docker `docker-compose up`, it will install MongoDB and the requirements for API server automatically.
 
 ### Features
 
