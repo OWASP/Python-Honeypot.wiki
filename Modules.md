@@ -15,3 +15,7 @@ This module has also two versions of this module namely weak password and strong
 Industrial Control Systems honeypot are designed to be easy to deploy, modify and extend. The SCADA HoneyNet Project is a framework that allows a single Linux machine to simulate multiple devices in SCADA (supervisory control and dataacquisition), DCS (distributed control system), andPLC (programmable logic controller) networks.
 The ICS Honeypot which is being used in our project is GasPot.
 GasPot is a honeypot that has been designed to simulate a Veeder Root Gaurdian AST. These Tank Gauges are common in the oil and gas industry for Gas Station tanks to help with Inventory of fuels. GasPot was designed to randomize as much as possible so no two instances look exactly the same.
+
+#### SMTP
+
+SMTP stands for Simple Mail Transfer Protocol. SMTP is a standard language (protocol) used by all the applications to send emails. However, the same cannot be used for receiving emails. SMTP has a strong password version, which logs all the credential events and always rejects the AUTH request. This would track the username and passwords used by the attacker to get into the system.
