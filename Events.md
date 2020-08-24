@@ -1,2 +1,4 @@
 * OWASP Honeypot Presented By Ali Razmjoo in OWASP Iran Chapter Meeting July 2018 [[1](https://www.owasp.org/index.php/Iran#tab=Past_Events)]
-* OWASP Honeypot ICS Section Presented in **P0SCON 2018 By Mohammad Reza Zamiri** [[1](http://www.poscon.ir/)] 
+* OWASP Honeypot ICS Section Presented in **P0SCON 2018 By Mohammad Reza Zamiri** [[1](http://www.poscon.ir/)]
+* OWASP HoneyPot Presented in Blackhat Asia 2020 [[1](https://www.blackhat.com/asia-20/arsenal/schedule/index.html#owasp-python-honeypot-19078)]
+* OWASP HoneyPot selected for GSoC 2020 and got two students' internship program. [[1](https://github.com/zdresearch/OWASP-Honeypot/commits?author=dhirensr)] [[2](https://github.com/zdresearch/OWASP-Honeypot/commits?author=ChakshuGupta)]
