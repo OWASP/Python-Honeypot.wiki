@@ -15,14 +15,17 @@ There is Honeypot events queue which is being maintained for inserting all the h
 The format of the data inserted is:
 ```
 {
-    "_id" : ObjectId("5d095f03ccda7442f6be6af7"),
-    "ip" : "192.168.0.102",
-    "port" : 80,
-    "module_name" : "http/basic_auth_weak_password",
-    "date" : "2019-06-19 00:00:35",
-    "machine_name" : "stockholm_server_1",
-    "country" : "DE",
-    "event_type" : "honeypot_event"
+    "_id" : ObjectId("5ed54f5c6beff391fc6ee022"),
+    "ip_dest": "140.82.118.4",
+    "port_dest": 22,
+    "ip_src": "192.168.178.15",
+    "port_src": 37638,
+    "module_name": "ssh/weak_password",
+    "date": "2020-06-01 20:56:27",
+    "machine_name": "stockholm_server_1",
+    "event_type": "honeypot_event",
+    "country_ip_src": "-",
+    "country_ip_dest": "US"
 }
 ```
 
@@ -33,12 +36,16 @@ Network events can also be used for analysis and hence they are stored in a sepa
 The format of data in the network events collection is:
 ```
 {
-    "_id" : ObjectId("5cd155104b23fe10ea88f97e"),
-    "ip" : "54.192.202.206",
-    "port" : 38548,
-    "date" : "2019-05-07 11:51:12",
-    "machine_name" : "stockholm_server_1",
-    "country" : "DE"
+    "_id" : ObjectId("5f2bf8918b7a80b68b617ae9"),
+    "ip_dest": "49.12.156.199",
+    "port_dest": "443",
+    "ip_src": "192.168.178.15",
+    "port_src": "59894",
+    "protocol": "TCP",
+    "machine_name": "stockholm_server_1",
+    "date": "2020-08-06 14:33:20",
+    "country_ip_src": "-",
+    "country_ip_dest": "IN"
 }
 
 ```
