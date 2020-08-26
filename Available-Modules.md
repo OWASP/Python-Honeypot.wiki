@@ -1,6 +1,6 @@
 ### Modules Explained in Details
 
-OWASP Python Honeypot Project now currently supports 4 modules namely FTP(File Transfer Protocol) , SSH (Secure Socket Shell) , HTTPS (Hyper Text Transfer Protocol Secure) and ICS (Industrial control systems).
+OWASP Python Honeypot Project now currently supports 5 modules namely FTP(File Transfer Protocol) , SSH (Secure Socket Shell) , HTTPS (Hyper Text Transfer Protocol Secure), SMTP (Simple Mail Transfer Protocol) and ICS (Industrial control systems).
 
 #### SSH
  When you deploy OWASP honeypot, it will deploy two docker containers each one of them with an sshd server running. The difference between them would be one of them has a weak password and the other one has a strong password. The weak password sshd server is used to monitor hacker activities like what commands does the hacker perform after getting logged in easily. The strong password sshd server is used to monitor what does hacker provides as username/passwords to get into the system. 
