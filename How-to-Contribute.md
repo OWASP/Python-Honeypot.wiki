@@ -3,6 +3,43 @@ We gladly support and appreciate anyone is interested to contribute to the OWASP
 
 We love your input! We want to make contributing to this project as easy and transparent as possible.
 
+
+## Finding an issue
+
+We make extensive use of issue labels to desginate the status of various issues. We have a standard set of labels across all projects, documented here. Here are some of the ones that are most relevant to finding a good issue to work on:
+
+* Issues tagged ```help wanted``` or ```good first issue``` or ``` enhancement ``` are available for community contribution
+        These issues are available for community contribution and you do not need an approval to work on one of these.
+        You may work on an issue labeled good first issue even if it's not your first issue.
+        Check the issue comments/labels to see whether someone else has indicated that they are working on it. If someone is already working on it and there has been activity within the last 7 days, you may want to find a different issue to work on.
+* Issues without any of the above labels may be open for contribution.
+        Please add a comment to ask whether the issue is available before starting work.
+
+Some helpful saved searches on GitHub than can assist with finding an issue:
+
+* [issues labeled "good first issue"](https://github.com/zdresearch/OWASP-Honeypot/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22)
+* [issues labeled "help wanted"](https://github.com/zdresearch/OWASP-Honeypot/issues?q=is%3Aissue+is%3Aopen+label%3A%22help+wanted%22)
+* [issues labeled "help wanted", and not labeled as "in progress"](https://github.com/zdresearch/OWASP-Honeypot/issues?q=is%3Aopen+label%3A%22help+wanted%22+-label%3A%22in+progress%22)
+
+## Contribution process
+
+* Once you've found an issue you'd like to work on, please follow these steps to make your contribution:
+    Comment on it and say you're working on that issue. This is to avoid conflicts with others also working on the issue.
+
+* Write your code and submit your pull request. Be sure to read and follow our pull request guidelines!
+* Wait for code review and address any issues raised as soon as you can.
+
+A note on collaboration: We encourage people to collaborate as much as possible. We especially appreciate contributors reviewing each others pull requests, as long as you are kind and constructive when you do so.
+
+## Proposing a new issue
+
+If you want to work on something that there is no GitHub issue for, follow these steps:
+
+* Create a a new GitHub issue associated with the relevant repository and propose your change there. Be sure to include implementation details and the rationale for the proposed change.
+* We are very reluctant to accept random pull requests without a related issue created first.
+ Wait for a project maintainer to evaluate your issue and decide whether it's something that we will accept a pull request for.
+* Once the project maintainer has approved the issue, you may start work on code as described in the "Contribution process" section above
+
 ## Pull Request Guidelines
 
 ### 1. Fork it :fork_and_knife:
@@ -165,43 +202,6 @@ Add a title and description to your pull request that explains your precious eff
 
 Sit and relax till we review your PR, you've made your contribution to our project.
 
-
-
-## Finding an issue
-
-We make extensive use of issue labels to desginate the status of various issues. We have a standard set of labels across all projects, documented here. Here are some of the ones that are most relevant to finding a good issue to work on:
-
-* Issues tagged ```help wanted``` or ```good first issue``` or ``` enhancement ``` are available for community contribution
-        These issues are available for community contribution and you do not need an approval to work on one of these.
-        You may work on an issue labeled good first issue even if it's not your first issue.
-        Check the issue comments/labels to see whether someone else has indicated that they are working on it. If someone is already working on it and there has been activity within the last 7 days, you may want to find a different issue to work on.
-* Issues without any of the above labels may be open for contribution.
-        Please add a comment to ask whether the issue is available before starting work.
-
-Some helpful saved searches on GitHub than can assist with finding an issue:
-
-* [issues labeled "good first issue"](https://github.com/zdresearch/OWASP-Honeypot/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22)
-* [issues labeled "help wanted"](https://github.com/zdresearch/OWASP-Honeypot/issues?q=is%3Aissue+is%3Aopen+label%3A%22help+wanted%22)
-* [issues labeled "help wanted", and not labeled as "in progress"](https://github.com/zdresearch/OWASP-Honeypot/issues?q=is%3Aopen+label%3A%22help+wanted%22+-label%3A%22in+progress%22)
-
-## Contribution process
-
-* Once you've found an issue you'd like to work on, please follow these steps to make your contribution:
-    Comment on it and say you're working on that issue. This is to avoid conflicts with others also working on the issue.
-
-* Write your code and submit your pull request. Be sure to read and follow our pull request guidelines!
-* Wait for code review and address any issues raised as soon as you can.
-
-A note on collaboration: We encourage people to collaborate as much as possible. We especially appreciate contributors reviewing each others pull requests, as long as you are kind and constructive when you do so.
-
-## Proposing a new issue
-
-If you want to work on something that there is no GitHub issue for, follow these steps:
-
-* Create a a new GitHub issue associated with the relevant repository and propose your change there. Be sure to include implementation details and the rationale for the proposed change.
-* We are very reluctant to accept random pull requests without a related issue created first.
- Wait for a project maintainer to evaluate your issue and decide whether it's something that we will accept a pull request for.
-* Once the project maintainer has approved the issue, you may start work on code as described in the "Contribution process" section above
 
 ## Code guidelines
 
