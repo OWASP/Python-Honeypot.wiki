@@ -245,7 +245,7 @@ http://127.0.0.1:5000/api/events/explore/honeypot?date=2019-05-07
 #### `GET` Explore PCAP File
 ```json
 
-http://localhost:5000/api/events/count/pcap
+http://localhost:5000/api/events/explore/pcap
 [{"chunkSize":261120,"date":"2020-08-16 23:52:58","filename":"captured-traffic-1597614778.pcap","length":286720,"machine_name":"stockholm_server_1","md5":"282e14c5b89ff2af63f4146fbd0a6c68","splitTimeout":3600,"uploadDate":"Sun, 16 Aug 2020 21:53:15 GMT"}]
 ```
 
