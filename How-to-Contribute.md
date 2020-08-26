@@ -167,7 +167,7 @@ Sit and relax till we review your PR, you've made your contribution to our proje
 
 
 
-### Finding an issue
+## Finding an issue
 
 We make extensive use of issue labels to desginate the status of various issues. We have a standard set of labels across all projects, documented here. Here are some of the ones that are most relevant to finding a good issue to work on:
 
@@ -184,7 +184,7 @@ Some helpful saved searches on GitHub than can assist with finding an issue:
 * [issues labeled "help wanted"](https://github.com/zdresearch/OWASP-Honeypot/issues?q=is%3Aissue+is%3Aopen+label%3A%22help+wanted%22)
 * [issues labeled "help wanted", and not labeled as "in progress"](https://github.com/zdresearch/OWASP-Honeypot/issues?q=is%3Aopen+label%3A%22help+wanted%22+-label%3A%22in+progress%22)
 
-### Contribution process
+## Contribution process
 
 * Once you've found an issue you'd like to work on, please follow these steps to make your contribution:
     Comment on it and say you're working on that issue. This is to avoid conflicts with others also working on the issue.
@@ -194,7 +194,7 @@ Some helpful saved searches on GitHub than can assist with finding an issue:
 
 A note on collaboration: We encourage people to collaborate as much as possible. We especially appreciate contributors reviewing each others pull requests, as long as you are kind and constructive when you do so.
 
-### Proposing a new issue
+## Proposing a new issue
 
 If you want to work on something that there is no GitHub issue for, follow these steps:
 
