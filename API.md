@@ -15,7 +15,7 @@ By using this switch, you will start the API server without any authentication r
 
 | Attribute        | Type           | Required  | Description |
 | ---------------- |:---------------:| --------:|  ---------------- |
-| event_type      | string | yes | type of event. Valid event types : [honeypot, all, network,credential,file,data ] |
+| event_type      | string | yes | type of event. Valid event types : [honeypot, all, network, credential, file, data, pcap ] |
 | date      | string      |   no | used for filtering events by date | 
 
 **Success Response:**
@@ -40,8 +40,8 @@ By using this switch, you will start the API server without any authentication r
 
 | Attribute        | Type           | Required  | Description |
 | ---------------- |:---------------:| --------:|  ---------------- |
-| event_type      | string | yes | type of event. Valid event types : [honeypot, network,credential,file,data ]|
-| element      | string      |   yes | Used for filtering the events based on the type. Valid element : [ip, country,port,module_name, username, password,machine_name]| 
+| event_type      | string | yes | type of event. Valid event types : [honeypot, network, credential, file, data, pcap]|
+| element      | string      |   yes | Used for filtering the events based on the type. Valid element : [ip, country,port, module_name, username, password,machine_name]| 
 | date      | string      |   no | used for filtering events by date | 
 | country      | string      |   no | used for filtering events by country | 
 
@@ -70,7 +70,7 @@ By using this switch, you will start the API server without any authentication r
 
 | Attribute        | Type           | Required  | Description |
 | ---------------- |:---------------:| --------:|  ---------------- |
-| event_type      | string | yes | type of event. Valid event types : [honeypot, network,credential,file,data ]|
+| event_type      | string | yes | type of event. Valid event types : [honeypot, network, credential, file, data, pcap]|
 | date      | string      |   no | used for filtering events by date | 
 | module_name      | string      |   no | one of the module names supported by the framework. eg: ssh/weak_password | 
 
@@ -89,26 +89,6 @@ By using this switch, you will start the API server without any authentication r
 {"msg":"file/path not found!","status":"error"}
 ```
 
-
-#### Method: Get the list of pcap files stored in the file archive
-
-```
-  GET /api/pcap/explore
-```  
-
-  **URL Params**
-
-| Attribute        | Type           | Required  | Description |
-| ---------------- |:---------------:| --------:|  ---------------- |
-| date      | string      |   no | used for filtering events by date | 
-
-**Success Response:**
-  * **Code:** 200 
-    **Content:** 
-```json
-[{"chunkSize":261120,"date":"2020-08-16 23:52:58","filename":"captured-traffic-1597614778.pcap","length":286720,"machine_name":"stockholm_server_1","md5":"282e14c5b89ff2af63f4146fbd0a6c68","splitTimeout":3600,"uploadDate":"Sun, 16 Aug 2020 21:53:15 GMT"}]
-
-```
 
 
 #### Method: Download PCAP files
@@ -265,7 +245,7 @@ http://127.0.0.1:5000/api/events/explore/honeypot?date=2019-05-07
 #### `GET` Explore PCAP File
 ```json
 
-http://localhost:5000/api/events/explore/pcap
+http://localhost:5000/api/events/count/pcap
 [{"chunkSize":261120,"date":"2020-08-16 23:52:58","filename":"captured-traffic-1597614778.pcap","length":286720,"machine_name":"stockholm_server_1","md5":"282e14c5b89ff2af63f4146fbd0a6c68","splitTimeout":3600,"uploadDate":"Sun, 16 Aug 2020 21:53:15 GMT"}]
 ```
 
