@@ -6,6 +6,7 @@
 * [[Installation]]
 * [[Available Modules]]
 * [[Usage]]
+* [Developer Guidelines](Developer-Guidelines)
 * [[API]]
 * [[Database]]
 * [How to Contribute](How-to-Contribute)
