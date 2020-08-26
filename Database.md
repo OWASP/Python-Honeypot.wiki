@@ -262,10 +262,10 @@ class FileEventsData(object):
     Object to store file changes events data collected from
     modules such as ftp/ssh weak_password module.
     Attributes:
-        file_path : the path of the file which is changed
+        file_path: the path of the file which is changed
         status: status of the file would be added/modified/deleted
-        module_name : on which module client accessed
-        date : datetime of the event
+        module_name: on which module client accessed
+        date: datetime of the event
         is_directory: is directory?
     """
 
@@ -292,3 +292,106 @@ class FileArchive(object):
         self.date = date
         self.split_timeout = split_timeout
 ```
+
+
+## Inserting to Database
+
+The `database/connector.py` file provides the connector functions required to insert the data into the databases. Inserting to honeypot_event and network events databases take place in 2 steps to reduce I/O operations to the database and improve performance -
+1. Adding a record to queue.
+2. Pushing all records in the queue to the database.
+
+### Insert to honeypot_event Queue
+
+Add the record to the honeypot event queue.
+   - Function Name: `insert_to_honeypot_events_queue`
+   - Arguments:
+       - honeypot_event: Object of HoneypotEvent class with event parameters
+       - honeypot_events_queue: Multiprocessing queue which stores the list of objects of HoneypotEvent class.
+   - Example:
+     ```
+     honeypot_event = HoneypotEvent(
+            ip_dest="11.22.33.44",
+            port_dest=80,
+            ip_src="12.23.34.45",
+            port_src=1010,
+            protocol='TCP',
+            module_name="http/basic_auth_weak_password",
+            machine_name="stockholm_server_1"
+     )
+     honeypot_events_queue = Queue()
+     # Insert events to queue
+     insert_to_honeypot_events_queue(honeypot_event, honeypot_events_queue)
+     ```
+
+### Insert to network_event Queue
+
+Add the record to the network event queue.
+   - Function Name: `insert_to_network_events_queue`
+   - Arguments:
+       - network_event: Object of NetworkEvent Class with event parameters
+       - network_events_queue: Multiprocessing queue which stores the list of objects of NetworkEvent class.
+   - Example:
+     ```
+     network_event = NetworkEvent(
+            ip_dest="13.14.15.16",
+            port_dest=8090,
+            ip_src="22.33.44.55",
+            port_src=1100,
+            protocol='UDP',
+            machine_name="stockholm_server_1"
+     )
+     network_events_queue = Queue()
+     insert_to_network_events_queue(network_event, network_events_queue)
+     ```
+
+### Push event queues to Database
+
+Insert all the records in both the queues to the database.
+   - Function Name: `push_events_queues_to_database`
+   - Description: This function pushes all the records in both honeypot_events_queue and network_events_queue to the respective databases.
+   - Arguments:
+       - honeypot_events_queue: Multiprocessing queue which stores the list of objects of HoneypotEvent class.
+       - network_events_queue: Multiprocessing queue which stores the list of objects of NetworkEvent class.
+   - Example:
+     ```
+     push_events_queues_to_database(honeypot_events_queue, network_events_queue) 
+     ```
+
+
+### Insert to credential_event Database
+
+Credential events are directly added to the database.
+   - Function Name: `insert_to_credential_events_collection`
+   - Arguments:
+       - credential_event: Object of CredentialEvent Class with event parameters
+   - Example:
+     ```
+     credential_event = CredentialEvent(
+            ip="88.99.11.22",
+            username="admin",
+            password="password",
+            module_name="http/basic_auth_weak_password",
+            date=datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+     )
+     insert_to_credential_events_collection(credential_event)
+     ```
+
+### Insert to file_change_events Database
+
+File change events are directly added to the database.
+   - Function Name: `insert_to_file_change_events_collection`
+   - Description: Inserts file change events which are obtained from ftp/ssh weak_password module. It reads the file contents from the file path in the file_change_event_data and adds it to the data to be stored.
+   - Arguments:
+       - file_change_event_data: Object of FileEventsData Class with event parameters
+   - Example:
+     ```
+     insert_to_file_change_events_collection(
+           FileEventsData(
+                file_path=byte_to_str(event.src_path),
+                status=byte_to_str(event.event_type),
+                module_name=self.module_name,
+                date=now(),
+                is_directory=event.is_directory
+            )
+     )
+     ```
