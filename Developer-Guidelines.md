@@ -273,7 +273,7 @@ In this example it is copying the honeypot logs into another file, then inserts 
 
 OWASP Python Honeypot currently supports multiple types of protocols with different types and modules for various purposes like getting credentials, network events, files, honeypot events, and custom data coming from each module.
 
-### To add a new protocol you should create a new folder inside the `/OWASP-Honeypot/modules` directory of the project.
+#### To add a new protocol you should create a new folder inside the `/OWASP-Honeypot/modules` directory of the project.
 
 ### Set up protocol files
 
