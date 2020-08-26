@@ -3,7 +3,7 @@ We gladly support and appreciate anyone is interested to contribute to the OWASP
 
 We love your input! We want to make contributing to this project as easy and transparent as possible.
 
-## Steps to follow :scroll:
+## Pull Request Guidelines
 
 ### 1. Fork it :fork_and_knife:
 
