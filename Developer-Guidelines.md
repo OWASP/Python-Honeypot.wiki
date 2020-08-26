@@ -234,7 +234,7 @@ LOGFILE_DUMP = 'tmp/ohp_ssh_strong_password_creds_logs.json'
 
 class ModuleProcessor:
     """
-    this is the processor to run after docker machine is up to grab the
+    this is the processor to run after docker-machine is up to grab the
     log files or do other needed process...
     """
 
@@ -268,3 +268,86 @@ class ModuleProcessor:
 ```
 
 In this example it is copying the honeypot logs into another file, then inserts into the database and sleeps for 0.1s.
+
+## Adding a Module
+
+OWASP Python Honeypot currently supports multiple types of protocols with different types and modules for various purposes like getting credentials, network events, files, honeypot events, and custom data coming from each module.
+
+### To add a new protocol you should create a new folder inside the `/OWASP-Honeypot/modules` directory of the project.
+
+### Set up protocol files
+
+Each protocol has an `__init__.py` file which has the category configuration, below shown is the template for the same.
+```
+def category_configuration():
+    """
+    category configuration
+    Returns:
+        JSON/Dict category configuration
+    """
+    return {
+        "virtual_machine_name": OHP_Module name,
+        "virtual_machine_port_number": PORT NUMBER,
+        "virtual_machine_internet_access": Bool,
+        "real_machine_port_number": DOCKER HOST PORT NUMBER
+    }
+```
+
+Then if the protocol has modules like weak and strong password then two separate folders should be created.
+Inside the module folder there should be:
+
+- files folder
+if the modules require some extra scripts/config files which need to be moved to the module containers.
+- `__init__.py`
+
+contains module processor and module configuration
+```
+
+class ModuleProcessor:
+    """
+    this is the processor to run after docker-machine is up to grab the
+    log files or do other needed process...
+    """
+
+    def __init__(self):
+        self.kill_flag = False
+
+    def processor(self):
+        """
+        processor function will be called as a new thread and will
+        be die when kill_flag is True
+        """
+        while not self.kill_flag:
+            LOGGING INSTRUCTIONS go here
+            time.sleep(0.1)
+
+
+def module_configuration():
+    """
+    module configuration
+    Returns:
+        JSON/Dict module configuration
+    """
+    return {
+        "virtual_machine_port_number": PORT NUMBER,
+        "real_machine_port_number": PORT NUMBER FOR DOCKER HOST,
+        "extra_docker_options": [""],
+        "module_processor": ModuleProcessor()
+    }
+```
+
+- readme.md: Describing the module
+- Dockerfile: For setting up all the packages, libraries, scripts to run by the module.
+
+### Testing the module
+
+For testing the module run the command
+```
+python3 ohp.py -m protocol/moduleOrType
+```
+
+Also one must make sure that the test for the module is passing.
+```
+python3 ohp.py -m protocol/moduleOrType --test
+```
+
