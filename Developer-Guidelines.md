@@ -181,7 +181,7 @@ def module_configuration():
 ```
 
 ### Copy a File To Docker Image
-Any module may require to copy a file/service/configuration in the image, the easiest way to do this in the framework, you can use docker `COPY` or `ADD` command in Dockerfile, but you must locate your all of files in `modules/protocol/moduleOrType/files`.
+Any module may require to copy a file/service/configuration in the image, the easiest way to do this in the framework, you can use docker `COPY` or `ADD` command in Dockerfile, but you must locate all your files in `modules/protocol/moduleOrType/files`.
 
 ```Dockerfile
 # copy vsftpd.conf to /etc/vsftpd.conf
@@ -269,7 +269,8 @@ class ModuleProcessor:
 
 In this example it is copying the honeypot logs into another file, then inserts into the database and sleeps for 0.1s.
 
-## Adding a Module
+
+## Adding a new Module
 
 OWASP Python Honeypot currently supports multiple types of protocols with different types and modules for various purposes like getting credentials, network events, files, honeypot events, and custom data coming from each module.
 
