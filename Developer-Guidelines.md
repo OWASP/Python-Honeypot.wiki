@@ -274,12 +274,13 @@ In this example it is copying the honeypot logs into another file, then inserts 
 
 OWASP Python Honeypot currently supports multiple types of protocols with different types and modules for various purposes like getting credentials, network events, files, honeypot events, and custom data coming from each module.
 
-#### To add a new protocol you should create a new folder inside the `/OWASP-Honeypot/modules` directory of the project.
+__To add a new protocol you should create a new folder inside the `/OWASP-Honeypot/modules` directory of the project.__
 
 ### Set up protocol files
 
 Each protocol has an `__init__.py` file which has the category configuration, below shown is the template for the same.
-```
+
+```python
 def category_configuration():
     """
     category configuration
@@ -302,8 +303,8 @@ if the modules require some extra scripts/config files which need to be moved to
 - `__init__.py`
 
 contains module processor and module configuration
-```
 
+```python
 class ModuleProcessor:
     """
     this is the processor to run after docker-machine is up to grab the
@@ -343,12 +344,14 @@ def module_configuration():
 ### Testing the module
 
 For testing the module run the command
-```
+
+```sh
 python3 ohp.py -m protocol/moduleOrType
 ```
 
 Also one must make sure that the test for the module is passing.
-```
+
+```sh
 python3 ohp.py -m protocol/moduleOrType --test
 ```
 
