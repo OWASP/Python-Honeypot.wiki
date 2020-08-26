@@ -346,7 +346,7 @@ Add the record to the network event queue.
 
 ### Push event queues to Collections
 
-Insert all the records in both honeypot_events_queue and network_events_queue to the respective collections.
+Insert all the records in both honeypot_events_queue and network_events_queue to the respective collections. The `push_events_to_database_from_thread` function runs in a separate thread, calling this function inside a while loop to ensure regular data push to the collection.
    - Function Name: `push_events_queues_to_database`
    - Arguments:
        - honeypot_events_queue: Multiprocessing queue which stores the list of honeypot_events in _dict_ format.
