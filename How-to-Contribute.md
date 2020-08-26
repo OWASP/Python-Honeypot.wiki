@@ -203,3 +203,12 @@ If you want to work on something that there is no GitHub issue for, follow these
  Wait for a project maintainer to evaluate your issue and decide whether it's something that we will accept a pull request for.
 * Once the project maintainer has approved the issue, you may start work on code as described in the "Contribution process" section above
 
+## Code guidelines
+
+* Write comprehensive and robust tests that cover the changes you've made in your work.
+* Follow the appropriate code style standards for the language and framework you're using (e.g. PEP 8 for Python).
+* Write readable code – keep functions small and modular and name variables descriptively.
+* Document your code thoroughly.
+* Make sure all the existing tests pass.
+
+We aim to review pull requests as soon as possible.
