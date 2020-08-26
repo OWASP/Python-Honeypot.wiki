@@ -306,7 +306,7 @@ Add the record to the honeypot event queue.
    - Function Name: `insert_to_honeypot_events_queue`
    - Arguments:
        - honeypot_event: Object of HoneypotEvent class with event parameters
-       - honeypot_events_queue: Multiprocessing queue which stores the list of objects of HoneypotEvent class.
+       - honeypot_events_queue: Multiprocessing queue which stores the list of honeypot_events in _dict_ format.
    - Example:
      ```
      honeypot_event = HoneypotEvent(
@@ -329,7 +329,7 @@ Add the record to the network event queue.
    - Function Name: `insert_to_network_events_queue`
    - Arguments:
        - network_event: Object of NetworkEvent Class with event parameters
-       - network_events_queue: Multiprocessing queue which stores the list of objects of NetworkEvent class.
+       - network_events_queue: Multiprocessing queue which stores the list of network_events in _dict_ format.
    - Example:
      ```
      network_event = NetworkEvent(
@@ -344,23 +344,22 @@ Add the record to the network event queue.
      insert_to_network_events_queue(network_event, network_events_queue)
      ```
 
-### Push event queues to Database
+### Push event queues to Collections
 
-Insert all the records in both the queues to the database.
+Insert all the records in both honeypot_events_queue and network_events_queue to the respective collections.
    - Function Name: `push_events_queues_to_database`
-   - Description: This function pushes all the records in both honeypot_events_queue and network_events_queue to the respective databases.
    - Arguments:
-       - honeypot_events_queue: Multiprocessing queue which stores the list of objects of HoneypotEvent class.
-       - network_events_queue: Multiprocessing queue which stores the list of objects of NetworkEvent class.
+       - honeypot_events_queue: Multiprocessing queue which stores the list of honeypot_events in _dict_ format.
+       - network_events_queue: Multiprocessing queue which stores the list of network_events in _dict_ format.
    - Example:
      ```
      push_events_queues_to_database(honeypot_events_queue, network_events_queue) 
      ```
 
 
-### Insert to credential_event Database
+### Insert to credential_event Collection
 
-Credential events are directly added to the database.
+Credential events are directly added to the collection.
    - Function Name: `insert_to_credential_events_collection`
    - Arguments:
        - credential_event: Object of CredentialEvent Class with event parameters
@@ -376,11 +375,10 @@ Credential events are directly added to the database.
      insert_to_credential_events_collection(credential_event)
      ```
 
-### Insert to file_change_events Database
+### Insert to file_change_events Collection
 
-File change events are directly added to the database.
+Inserts file change events which are obtained from ftp/ssh weak_password module. It reads the file contents from the file path in the file_change_event_data and adds it to the data to be stored. File change events are directly added to the collection. 
    - Function Name: `insert_to_file_change_events_collection`
-   - Description: Inserts file change events which are obtained from ftp/ssh weak_password module. It reads the file contents from the file path in the file_change_event_data and adds it to the data to be stored.
    - Arguments:
        - file_change_event_data: Object of FileEventsData Class with event parameters
    - Example:
@@ -395,3 +393,39 @@ File change events are directly added to the database.
             )
      )
      ```
+
+### Insert to data_events Collection
+
+Insert data collected from module processors of modules such as ICS module and SMTP.
+
+   - Function Name: `insert_to_events_data_collection`
+   - Arguments:
+       - event_data: Object of EventData Class with ip, module_name, machine_name, date, data
+   - Example:
+     ```
+     event_data = EventData(
+            ip="55.66.77.88",
+            module_name="ics/veeder_root_guardian_ast",
+            date=datetime.now(),
+            data="Test Data"
+        )
+     insert_to_events_data_collection(event_data)
+     ```
+
+### Insert to ohp_file_archive Database
+
+This inserts PCAP files to the file_archive collection using _GridFS_ which splits the file into chunks and stores it.
+   - Function Name: `insert_pcap_files_to_collection`
+   - Arguments:
+       - file_archive: Object of FileArchive Class with file_path, date and split_timeout
+   - Example:
+     ```
+     insert_pcap_files_to_collection(
+          FileArchive(
+             output_file_path,
+             datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
+             3600 # this is in seconds
+          )
+     )
+     ```
+     
