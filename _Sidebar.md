@@ -9,6 +9,7 @@
 * [[API]]
 * [[Database]]
 * [How to Contribute](How-to-Contribute)
+    *[[Pull request Guidelines]]
 
 ## Miscellaneous
 * [[Events]]
