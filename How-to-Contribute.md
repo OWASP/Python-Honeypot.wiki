@@ -9,10 +9,9 @@ We love your input! We want to make contributing to this project as easy and tra
 We make extensive use of issue labels to desginate the status of various issues. We have a standard set of labels across all projects, documented here. Here are some of the ones that are most relevant to finding a good issue to work on:
 
 * Issues tagged ```help wanted``` or ```good first issue``` or ``` enhancement ``` are available for community contribution
-
-       These issues are available for community contribution and you do not need an approval to work on one of these.
-        You may work on an issue labeled good first issue even if it's not your first issue.
-        Check the issue comments/labels to see whether someone else has indicated that they are working on it. If someone is already working on it and there has been activity within the last 7 days, you may want to find a different issue to work on.
+These issues are available for community contribution and you do not need an approval to work on one of these.
+You may work on an issue labeled good first issue even if it's not your first issue.
+Check the issue comments/labels to see whether someone else has indicated that they are working on it. If someone is already working on it and there has been activity within the last 7 days, you may want to find a different issue to work on.
 * Issues without any of the above labels may be open for contribution.
         Please add a comment to ask whether the issue is available before starting work.
 
