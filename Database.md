@@ -13,7 +13,8 @@ The following collections would be created in the database `ohp_events`:
 
 There is Honeypot events queue which is being maintained for inserting all the honeypot events in the bulk insert as each bulk insert is faster than instantiating insert for each of the records.
 The format of the data inserted is:
-```
+
+```python
 {
     "_id" : ObjectId("5ed54f5c6beff391fc6ee022"),
     "ip_dest": "140.82.118.4",
@@ -34,7 +35,8 @@ The format of the data inserted is:
 All the network events data is separated from the honeypot events as they are not harmful to the server running.
 Network events can also be used for analysis and hence they are stored in a separate table.
 The format of data in the network events collection is:
-```
+
+```python
 {
     "_id" : ObjectId("5f2bf8918b7a80b68b617ae9"),
     "ip_dest": "49.12.156.199",
@@ -54,7 +56,8 @@ The format of data in the network events collection is:
 
 There is a special type of event which stores credentials that are obtained from the modules like ssh/strong_password, ftp/strong_password,  http/basic_auth_strong_password and smtp/strong_password.
 The format of data in the credential events collection is:
-```
+
+```python
 {
     "_id" : ObjectId("5d504507cb1355b3e3ed7e28"),
     "ip" : "172.18.0.1",
@@ -71,7 +74,8 @@ The format of data in the credential events collection is:
 
 These are different type of events which is keeping track of the file path, modified by the hacker on the system as it is very easy to get into the system for weak password modules. Hence the file change events are integrated into modules like ssh/weak_password and ftp/weak_password.
 The format of data in file change events collection is:
-```
+
+```python
 {
     "_id" : ObjectId("5f18c1c3803c26c76f3c11bd"),
     "file_path" : "/root/OWASP-Honeypot/tmp/ohp_ssh_weak_container/.bash_history",
@@ -86,7 +90,8 @@ The format of data in file change events collection is:
 #### Data Events
 These are the events used to store data collected from modules like _smtp_ and _ics_.
 The format of data in the data events collection is:
-```
+
+```python
 {
     "_id" : ObjectId("5f0904cda26d3357a820d564"),
     "ip_dest": "172.18.0.1",
@@ -108,7 +113,7 @@ The file archive database is used to store the network captured files using the 
 
 The format of the data stored here is:
 
-```
+```python
 {
   "_id": ObjectId("5f3453140c86f676b155b473"),
   "filename": "captured-traffic-1597264650.pcap",
@@ -125,7 +130,8 @@ The format of the data stored here is:
 #### Chunks collection
 
 The format of the data is:
-```
+
+```python
 {
   "_id" : ObjectId("5f33bab2e938f7803705a6c8"),
   "files_id" : ObjectId("5f33bab2e938f7803705a6c7"),
@@ -142,7 +148,7 @@ These datatypes can be found in the `database/datatypes.py` file.
 
 #### HoneypotEvent Class
 
-```
+```python
 class HoneypotEvent(object):
     """
     Object to store Honeypot Event Parameters.
@@ -176,7 +182,7 @@ class HoneypotEvent(object):
 
 #### NetworkEvent Class
 
-```
+```python
 class NetworkEvent(object):
     """
     Object to store Network Event Parameters
@@ -207,7 +213,7 @@ class NetworkEvent(object):
 
 #### CredentialEvent Class
 
-```
+```python
 class CredentialEvent(object):
     """
     Object to store Credential Event Parameters
@@ -233,7 +239,7 @@ class CredentialEvent(object):
 
 #### EventData Class
 
-```
+```python
 class EventData(object):
     """
     Object to store Honeypot Event Data collected from
@@ -256,7 +262,7 @@ class EventData(object):
 
 #### FileEventsData Class
 
-```
+```python
 class FileEventsData(object):
     """
     Object to store file changes events data collected from
@@ -280,7 +286,7 @@ class FileEventsData(object):
 
 #### FileArchive Class
 
-```
+```python
 class FileArchive(object):
     """
     Object to store details about captured network traffic files
@@ -308,7 +314,8 @@ Add the record to the honeypot event queue.
        - honeypot_event: Object of HoneypotEvent class with event parameters
        - honeypot_events_queue: Multiprocessing queue which stores the list of honeypot_events in _dict_ format.
    - Example:
-     ```
+
+     ```python
      honeypot_event = HoneypotEvent(
             ip_dest="11.22.33.44",
             port_dest=80,
@@ -331,7 +338,8 @@ Add the record to the network event queue.
        - network_event: Object of NetworkEvent Class with event parameters
        - network_events_queue: Multiprocessing queue which stores the list of network_events in _dict_ format.
    - Example:
-     ```
+
+     ```python
      network_event = NetworkEvent(
             ip_dest="13.14.15.16",
             port_dest=8090,
@@ -352,7 +360,8 @@ Insert all the records in both honeypot_events_queue and network_events_queue to
        - honeypot_events_queue: Multiprocessing queue which stores the list of honeypot_events in _dict_ format.
        - network_events_queue: Multiprocessing queue which stores the list of network_events in _dict_ format.
    - Example:
-     ```
+
+     ```python
      push_events_queues_to_database(honeypot_events_queue, network_events_queue) 
      ```
 
@@ -364,7 +373,8 @@ Credential events are directly added to the collection.
    - Arguments:
        - credential_event: Object of CredentialEvent Class with event parameters
    - Example:
-     ```
+
+     ```python
      credential_event = CredentialEvent(
             ip="88.99.11.22",
             username="admin",
@@ -382,7 +392,8 @@ Inserts file change events which are obtained from ftp/ssh weak_password module.
    - Arguments:
        - file_change_event_data: Object of FileEventsData Class with event parameters
    - Example:
-     ```
+
+     ```python
      insert_to_file_change_events_collection(
            FileEventsData(
                 file_path=byte_to_str(event.src_path),
@@ -402,7 +413,8 @@ Insert data collected from module processors of modules such as ICS module and S
    - Arguments:
        - event_data: Object of EventData Class with ip, module_name, machine_name, date, data
    - Example:
-     ```
+
+     ```python
      event_data = EventData(
             ip="55.66.77.88",
             module_name="ics/veeder_root_guardian_ast",
@@ -419,7 +431,8 @@ This inserts PCAP files to the file_archive collection using _GridFS_ which spli
    - Arguments:
        - file_archive: Object of FileArchive Class with file_path, date and split_timeout
    - Example:
-     ```
+
+     ```python
      insert_pcap_files_to_collection(
           FileArchive(
              output_file_path,
