@@ -73,12 +73,13 @@ By using this switch, you will start the API server without any authentication r
 | event_type      | string | yes | type of event. Valid event types : [honeypot, network, credential, file, data, pcap]|
 | date      | string      |   no | used for filtering events by date | 
 | module_name      | string      |   no | one of the module names supported by the framework. eg: ssh/weak_password | 
+| filter         | string (url-encoded)   | no       | filter on serverside by query (regex) e.g. `ip_dest=192.16.1.1&ip_src=192.168.0.*` |
 
 **Success Response:**
   * **Code:** 200 
     **Content:** 
 ```json
-[{"count":1703,"country":"DE"}]
+{"data":[{"country_ip_dest":"-","country_ip_src":"US","date":"2020-09-08 20:22:19","ip_dest":"192.168.0.100","ip_src":"54.183.140.32","machine_name":"stockholm_server_1","port_dest":52107,"port_src":443,"protocol":"TCP"},{"country_ip_dest":"-","country_ip_src":"US","date":"2020-09-08 20:22:19","ip_dest":"192.168.0.100","ip_src":"54.183.140.32","machine_name":"stockholm_server_1","port_dest":52107,"port_src":443,"protocol":"TCP"}],"total":519720}
 
 ```
  
