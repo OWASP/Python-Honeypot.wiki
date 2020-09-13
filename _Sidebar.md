@@ -3,7 +3,7 @@
 ## Manuals
 
 * [[Home]]
-* [[Installation]]
+* [[Setup and Installation]]
 * [[Available Modules]]
 * [[Usage]]
 * [Developer Guidelines](Developer-Guidelines)
