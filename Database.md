@@ -24,7 +24,6 @@ The format of the data inserted is:
     "module_name": "ssh/weak_password",
     "date": "2020-06-01 20:56:27",
     "machine_name": "stockholm_server_1",
-    "event_type": "honeypot_event",
     "country_ip_src": "-",
     "country_ip_dest": "US"
 }
