@@ -159,7 +159,6 @@ class HoneypotEvent(object):
         date: Date and time of the event
         module_name: Module name ran on the port
         machine_name: Real machine name
-        event_type: Type of event
         country_ip_src: Country of source IP Address
         country_ip_dest: Country of destination IP Address
     """
@@ -174,7 +173,6 @@ class HoneypotEvent(object):
         self.module_name = module_name
         self.machine_name = machine_name
         self.date = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
-        self.event_type = "honeypot_event"
         self.country_ip_src = None
         self.country_ip_dest = None
 ```
