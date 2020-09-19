@@ -5,7 +5,7 @@
 <img src="https://raw.githubusercontent.com/zdresearch/OWASP-Honeypot/master/web/static/img/owasp.png" width="500">
 
 
-OWASP Honeypot framework helps you to automate and initialize your own honeypot/deception service using docker containers in a very easy and secure way, This project has several built-in modules, and multiple functionalities to add your own new modules base on your needs. This project is compatible with Python 3.x and tested on Mac OS X, and [Linux](https://github.com/zdresearch/OWASP-Honeypot/actions).
+OWASP Honeypot framework helps you to automate and initialize your own honeypot/deception service using docker containers in a very easy and secure way, This project has several built-in modules, and multiple functionalities to add your own new modules based on your needs. This project is compatible with Python 3.x and tested on Mac OS X, and [Linux](https://github.com/zdresearch/OWASP-Honeypot/actions).
 
 We appreciate any contribution, ideas, or feedback. feel free to contact us by creating an issue or send me an email directly [ali.razmjoo@owasp.org](mailto:ali.razmjoo@owasp.org). Please notice, every time you run the honeypot, it will remove and update the virtual machine, so internet access required for the host!
 
