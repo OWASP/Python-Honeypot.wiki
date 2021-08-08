@@ -1,6 +1,7 @@
 ## Configuration File
 
 #### Framework Configuration`config.py`
+
 it contains framework default configs.
 
 ```python
@@ -25,14 +26,15 @@ real_machine_ip_address = socket.gethostbyname(socket.gethostname())
 def api_configuration():
     """
     API Config (could be modify by user)
+
     Returns:
         a JSON with API configuration
     """
     # DOCKER_ENV variable is set in the docker-compose file.
-    if os.environ.get('MONGODB_DOCKER_ENV') == "true":
-        db_url = "mongodb://mongodb:27017/"
+    if os.environ.get('ELASTICSEARCH_DOCKER_ENV') == "true":
+        db_url = "elasticsearch:9200"
     else:
-        db_url = "mongodb://127.0.0.1:27017/"
+        db_url = "127.0.0.1:9200"
 
     return {  # OWASP Honeypot API Default Configuration
         "api_host": "0.0.0.0",
@@ -52,16 +54,15 @@ def api_configuration():
             "enabled": False,
             "filename": "ohp_api_access.log"
         },
-        # mongodb://user:password@127.0.0.1:27017/
         "api_database": db_url,
-        "api_database_connection_timeout": 2000,  # miliseconds
-        "api_database_name": "ohp_events"
+        "api_database_http_auth": ('elastic', 'changeme')
     }
 
 
 def network_configuration():
     """
     network configuration
+
     Returns:
         JSON/Dict network configuration
     """
@@ -86,6 +87,7 @@ def network_configuration():
 def docker_configuration():
     """
     docker configuration
+
     Returns:
         JSON/Dict docker configuration
     """
@@ -103,7 +105,7 @@ def user_configuration():
         JSON/Dict user configuration
     """
     return {
-        "language": "en",
+        "language": "en_US",
         "events_log_file": "tmp/ohp.log",
         "default_selected_modules": "all",  # or select one or multiple (e.g. ftp/strong_password,ssh/strong_password)
         "default_excluded_modules": None  # or any module name separated with comma
@@ -111,7 +113,9 @@ def user_configuration():
 ```
 
 ## Modules Configuration
+
 ### Category Configuration `modules\ftp\__init__.py`
+
 every category (e.g. `ftp`, `http`, `ssh`) have their own configuration in `__init__.py`. feel free to customize them.
 
 ```python
@@ -135,7 +139,9 @@ def category_configuration():
 ```
 
 ### Module Configuration `modules\ftp\weak_password\__init__.py`
+
 every module (e.g. `ftp/weak_password`) have their own configuration in `__init__.py`. feel free to customize them.
+
 ```python
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
@@ -157,7 +163,9 @@ def module_configuration():
 
 #### Use Multiple Module in the Same Category
 
-To use multiple modules in the same category and avoid ports confliction, you must replace the `real_machine_port_number` by adding them to modules. you can replace **ANY** category configuration by adding the keys to the module configuration.
+To use multiple modules in the same category and avoid ports confliction, you must replace
+the `real_machine_port_number` by adding them to modules. you can replace **ANY** category configuration by adding the
+keys to the module configuration.
 
 ```python
 #!/usr/bin/env python
@@ -181,7 +189,10 @@ def module_configuration():
 ```
 
 ### Copy a File To Docker Image
-Any module may require to copy a file/service/configuration in the image, the easiest way to do this in the framework, you can use docker `COPY` or `ADD` command in Dockerfile, but you must locate all your files in `modules/protocol/moduleOrType/files`.
+
+Any module may require to copy a file/service/configuration in the image, the easiest way to do this in the framework,
+you can use docker `COPY` or `ADD` command in Dockerfile, but you must locate all your files
+in `modules/protocol/moduleOrType/files`.
 
 ```Dockerfile
 # copy vsftpd.conf to /etc/vsftpd.conf
@@ -190,8 +201,10 @@ COPY files/vsftpd.conf /etc/vsftpd.conf
 
 ### Use Docker Options in Module Configuration
 
-To use extra docker options for each container of each module it is possible now using extra_docker_options in the module configuration for each module.
-For example, as shown --volume can be used to share the volume between docker container and docker host. The other options can also be specified in the extra_docker_options and the container would be built according to the options mentioned for each module.
+To use extra docker options for each container of each module it is possible now using extra_docker_options in the
+module configuration for each module. For example, as shown --volume can be used to share the volume between docker
+container and docker host. The other options can also be specified in the extra_docker_options and the container would
+be built according to the options mentioned for each module.
 
 ```python
 #!/usr/bin/env python
@@ -207,7 +220,7 @@ def module_configuration():
     return {
         "username": "root",
         "password": generate_token(16),
-        "extra_docker_options": ["--volume " + os.getcwd()+"/tmp/:/root/logs/"],
+        "extra_docker_options": ["--volume " + os.getcwd() + "/tmp/:/root/logs/"],
         "module_processor": ModuleProcessor()
     }
 
@@ -215,8 +228,9 @@ def module_configuration():
 
 ### ModuleProcessor class for some modules if required
 
-In the module configuration for each module, there is module processor class added which is used to grab the log the files obtained from the docker container or do some other needed process.
-Now it is being used to store the logs obtained from the docker container regarding the honeypot activities into the database.
+In the module configuration for each module, there is module processor class added which is used to grab the log the
+files obtained from the docker container or do some other needed process. Now it is being used to store the logs
+obtained from the docker container regarding the honeypot activities into the database.
 
 ```python
 #!/usr/bin/env python
@@ -269,10 +283,10 @@ class ModuleProcessor:
 
 In this example it is copying the honeypot logs into another file, then inserts into the database and sleeps for 0.1s.
 
-
 ## Adding a new Module
 
-OWASP Python Honeypot currently supports multiple types of protocols with different types and modules for various purposes like getting credentials, network events, files, honeypot events, and custom data coming from each module.
+OWASP Python Honeypot currently supports multiple types of protocols with different types and modules for various
+purposes like getting credentials, network events, files, honeypot events, and custom data coming from each module.
 
 __To add a new protocol you should create a new folder inside the `/OWASP-Honeypot/modules` directory of the project.__
 
@@ -288,18 +302,17 @@ def category_configuration():
         JSON/Dict category configuration
     """
     return {
-        "virtual_machine_name": OHP_Module name,
-        "virtual_machine_port_number": PORT NUMBER,
+        "virtual_machine_name": OHP_Module_name,
+        "virtual_machine_port_number": PORT_NUMBER,
         "virtual_machine_internet_access": Bool,
-        "real_machine_port_number": DOCKER HOST PORT NUMBER
+        "real_machine_port_number": DOCKER_HOST_PORT_NUMBER
     }
 ```
 
-Then if the protocol has modules like weak and strong password then two separate folders should be created.
-Inside the module folder there should be:
+Then if the protocol has modules like weak and strong password then two separate folders should be created. Inside the
+module folder there should be:
 
-- files folder
-if the modules require some extra scripts/config files which need to be moved to the module containers.
+- files folder if the modules require some extra scripts/config files which need to be moved to the module containers.
 - `__init__.py`
 
 contains module processor and module configuration
@@ -320,7 +333,10 @@ class ModuleProcessor:
         be die when kill_flag is True
         """
         while not self.kill_flag:
-            LOGGING INSTRUCTIONS go here
+            LOGGING
+            INSTRUCTIONS
+            go
+            here
             time.sleep(0.1)
 
 
@@ -331,8 +347,8 @@ def module_configuration():
         JSON/Dict module configuration
     """
     return {
-        "virtual_machine_port_number": PORT NUMBER,
-        "real_machine_port_number": PORT NUMBER FOR DOCKER HOST,
+        "virtual_machine_port_number": PORT_NUMBER,
+        "real_machine_port_number": PORT_NUMBER_FOR_DOCKER_HOST,
         "extra_docker_options": [""],
         "module_processor": ModuleProcessor()
     }
