@@ -36,19 +36,27 @@ OHP Engine:
                         timeout value used to split network captured files
   -v, --verbose         enable verbose mode
   --disable-colors      disable colors in CLI
+  --language LANGUAGE   Set the default language. ['es_ES', 'ru_RU', 'en_US', 'fr_FR', 'de_DE']
   --test                run a test and exit
   -h, --help            print this help menu
 
 ```
 
-if you execute`python ohp.py` it will be run by default configuration, otherwise, it will follow your commands. 
+if you execute`python ohp.py` it will be run by default configuration, otherwise, it will follow your commands.
+
 ### `m`, `--select-module`
-simply you may select module by using `-m` switch (e.g. `-m ftp/weak_password` or `-m ftp/weak_password,ssh/weak_password` (to select multi-modules)). 
+
+simply you may select module by using `-m` switch (e.g. `-m ftp/weak_password`
+or `-m ftp/weak_password,ssh/weak_password` (to select multi-modules)).
 
 ### `-x`, `--exclude-module`
-if you are using default config (e.g. `"default_selected_modules": "ftp/weak_password,ssh/weak_password,http/basic_auth_weak_password") and you would like to exclude any module at the moment, you can use `-x` switch (multiple module could be selected by `,` as well). 
+
+if you are using default config (
+e.g. `"default_selected_modules": "ftp/weak_password,ssh/weak_password,http/basic_auth_weak_password") and you would like to exclude any module at the moment, you can use `
+-x` switch (multiple module could be selected by `,` as well).
 
 ### `-s`, `--vm-storage-limit`
+
 this switch is not working at the moment, to limit the container storage modify`/etc/init.d/docker`.
 
 ```bash
@@ -84,21 +92,42 @@ log_end_msg $?
 ### `-r`, `--vm-reset-factory-time` to prevent being a zombie or botnet, you can reset the container every period of time by using this switch. the input is seconds. so if you want to reset every one hour its `-r 3600`
 
 ### `--start-api-server`
-By using this switch, you will start the API server without any authentication required! to enable the authentication, set `api_access_without_key` as `True` in [config.py](https://github.com/zdresearch/OWASP-Honeypot/blob/master/config.py). the authentication key must send as parameter `key` in every request (could be set as Cookie, GET, POST).
+
+By using this switch, you will start the API server without any authentication required! to enable the authentication,
+set `api_access_without_key` as `True`
+in [config.py](https://github.com/zdresearch/OWASP-Honeypot/blob/master/config.py). the authentication key must send as
+parameter `key` in every request (could be set as Cookie, GET, POST).
 
 ### `--store-pcap`
-This flag sets the "store_network_captured_files" parameter as `true`. It will store the network traffic into "pcap" files.
+
+This flag sets the "store_network_captured_files" parameter as `true`. It will store the network traffic into "pcap"
+files.
 
 ### `-t`, `--split-pcap-file-timeout`
-This flag is used to set the timeout values that will be used to split the "pcap" files. Default value is 3600 (i.e 1 hour).
+
+This flag is used to set the timeout values that will be used to split the "pcap" files. Default value is 3600 (i.e 1
+hour).
 
 ### `--verbose`
+
 To see more information while running the OWASP Honeypot
 
 ### `--disable-colors`
+
 To disable the colors in printing use this switch!
 
 ### `-h`, `--help`
+
 You know about this!
+
+### `--language LANGUAGE`
+
+Set the default language. Available options are
+
+- `es_ES` (Spanish)
+- `ru_RU` (Russian)
+- `en_US` (English)
+- `fr_FR` (French)
+- `de_DE` (German)
 
 ![image_2018-07-17_01-48-26](https://user-images.githubusercontent.com/7676267/42784742-63f95a2e-8965-11e8-8d64-435f6182dcf2.png)
