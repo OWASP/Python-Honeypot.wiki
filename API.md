@@ -395,3 +395,26 @@ Average Speed Time Time Time Current Dload Upload Total Spent Left Speed 100 280
 --:--:-- 8484k
 
 ```
+#### `GET` Running Modules Details API
+
+```json
+http://127.0.0.1:5000/api/core/running/modules
+[
+    {
+        "Command": "\"/bin/sh -c 'service…\"",
+        "CreatedAt": "2022-07-27 21:49:43 +0530 IST",
+        "ID": "b5760a5cc113",
+        "Image": "ohp_ftpserver_weak_password",
+        "Labels": "desktop.docker.io/binds/0/SourceKind=hostFile,desktop.docker.io/binds/0/Target=/root,desktop.docker.io/binds/0/Source=/Users/mrigankanand/PycharmProjects/Python-Honeypot/tmp/ohp_ftp_weak_container/",
+        "LocalVolumes": "0",
+        "Mounts": "/host_mnt/User…",
+        "Names": "ohp_ftpserver_weak_password",
+        "Networks": "ohp_internet",
+        "Ports": "0.0.0.0:21->21/tcp",
+        "RunningFor": "2 hours ago",
+        "Size": "3B (virtual 293MB)",
+        "State": "running",
+        "Status": "Up 2 hours"
+    }
+]
+```
