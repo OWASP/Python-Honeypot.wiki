@@ -115,6 +115,14 @@ hour).
 
 To see more information while running the OWASP Honeypot
 
+### `--very-verbose`
+
+To see more information while running the OWASP Honeypot - enable very verbose mode
+
+### `--very-verbose`
+
+To see more information and error path while running the OWASP Honeypot - enable extreme verbose mode
+
 ### `--disable-colors`
 
 To disable the colors in printing use this switch!
