@@ -35,6 +35,9 @@ OHP Engine:
   -t TIMEOUT_VALUE, --split-pcap-file-timeout TIMEOUT_VALUE
                         timeout value used to split network captured files
   -v, --verbose         enable verbose mode
+  --v, --very-verbose   enable very verbose mode
+  ---v, --extreme-verbose
+                        enable extreme verbose mode
   --disable-colors      disable colors in CLI
   --language LANGUAGE   Set the default language. ['es_ES', 'ru_RU', 'en_US', 'fr_FR', 'de_DE']
   --test                run a test and exit
